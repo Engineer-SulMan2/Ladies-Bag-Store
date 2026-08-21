@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title><%= title %> | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f6fa;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.container{
+
+    width:95%;
+    max-width:1400px;
+    margin:120px auto;
+
+}
+
+.page-title{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+
+}
+
+.page-title h1{
+
+    color:#b76e79;
+    font-size:34px;
+
+}
+
+.back-btn{
+
+    background:#3498db;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:8px;
+
+}
+
+.grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(450px,1fr));
+    gap:25px;
+
+}
+
+.card{
+
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.card h2{
+
+    margin-bottom:20px;
+    color:#b76e79;
+    border-bottom:1px solid #eee;
+    padding-bottom:12px;
+
+}
+
+.info{
+
+    margin-bottom:12px;
+    font-size:16px;
+
+}
+
+.info strong{
+
+    display:inline-block;
+    width:170px;
+    color:#333;
+
+}
+
+.status{
+
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:30px;
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+
+}
+
+.Pending{background:#f39c12;}
+.Confirmed{background:#3498db;}
+.Payment-Verified{background:#16a085;}
+.Processing{background:#2980b9;}
+.Packed{background:#9b59b6;}
+.Shipped{background:#8e44ad;}
+.Out-For-Delivery{background:#34495e;}
+.Delivered{background:#27ae60;}
+.Cancelled{background:#e74c3c;}
+.Returned{background:#7f8c8d;}
+.Refunded{background:#2c3e50;}
+
+.payment{
+
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:30px;
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+
+}
+
+.Pending-Verification{background:#f39c12;}
+.Verified{background:#27ae60;}
+.Rejected{background:#e74c3c;}
+.Cash-on-Delivery{background:#3498db;}
+
+.products{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+.products th{
+
+    background:#b76e79;
+    color:#fff;
+    padding:14px;
+
+}
+
+.products td{
+
+    padding:14px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="container">
+
+<div class="page-title">
+
+<h1>Order Details</h1>
+
+<a
+href="/admin/orders"
+class="back-btn">
+
+← Back to Orders
+
+</a>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Customer Information</h2>
+
+<div class="info">
+
+<strong>Name:</strong>
+
+<%= order.customerName %>
+
+</div>
+
+<div class="info">
+
+<strong>Email:</strong>
+
+<%= order.email %>
+
+</div>
+
+<div class="info">
+
+<strong>Phone:</strong>
+
+<%= order.phone %>
+
+</div>
+
+<div class="info">
+
+<strong>Alternate Phone:</strong>
+
+<%= order.altPhone || "-" %>
+
+</div>
+
+<div class="info">
+
+<strong>Country:</strong>
+
+<%= order.country %>
+
+</div>
+
+<div class="info">
+
+<strong>Province:</strong>
+
+<%= order.province %>
+
+</div>
+
+<div class="info">
+
+<strong>City:</strong>
+
+<%= order.city %>
+
+</div>
+
+<div class="info">
+
+<strong>ZIP Code:</strong>
+
+<%= order.zip || "-" %>
+
+</div>
+
+<div class="info">
+
+<strong>Address:</strong>
+
+<%= order.address %>
+
+</div>
+
+<div class="info">
+
+<strong>Landmark:</strong>
+
+<%= order.landmark || "-" %>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Order Information</h2>
+
+<div class="info">
+
+<strong>Order ID:</strong>
+
+<%= order._id %>
+
+</div>
+
+<div class="info">
+
+<strong>Payment Method:</strong>
+
+<%= order.paymentMethod %>
+
+</div>
+
+<div class="info">
+
+<strong>Payment Status:</strong>
+
+<span class="payment <%= order.paymentStatus.replace(/\s+/g,'-') %>">
+
+<%= order.paymentStatus %>
+
+</span>
+
+</div>
+
+<div class="info">
+
+<strong>Order Status:</strong>
+
+<span class="status <%= order.orderStatus.replace(/\s+/g,'-') %>">
+
+<%= order.orderStatus %>
+
+</span>
+
+</div>
+
+<div class="info">
+
+<strong>Delivery:</strong>
+
+<%= order.delivery === "express" ? "Express Delivery (1-2 Days)" : "Standard Delivery (3-5 Days)" %>
+
+</div>
+
+<div class="info">
+
+<strong>Order Date:</strong>
+
+<%= order.createdAt.toLocaleDateString() %>
+
+</div>
+
+<div class="info">
+
+<strong>Notes:</strong>
+
+<%= order.notes || "-" %>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div class="card">
+
+<h2>Payment Details</h2>
+
+<div class="info">
+
+<strong>Bank Transaction:</strong>
+
+<%= order.transactionId || "-" %>
+
+</div>
+
+<div class="info">
+
+<strong>JazzCash:</strong>
+
+<%= order.jazzTransaction || "-" %>
+
+</div>
+
+<div class="info">
+
+<strong>EasyPaisa:</strong>
+
+<%= order.easyTransaction || "-" %>
+
+</div>
+
+<div class="info">
+
+<strong>Amount Paid:</strong>
+
+Rs <%= order.amountPaid || order.jazzAmount || order.easyAmount || 0 %>
+
+</div>
+
+<div class="info">
+
+<strong>Payment Date:</strong>
+
+<%= order.paymentDate ? order.paymentDate.toLocaleDateString() : "-" %>
+
+</div>
+
+<div class="info">
+
+<strong>Receipt:</strong>
+
+<% if(order.bankReceipt || order.jazzReceipt || order.easyReceipt){ %>
+
+<a
+href="/admin/orders/receipt/<%= order._id %>">
+
+View Receipt
+
+</a>
+
+<% }else{ %>
+
+No Receipt Uploaded
+
+<% } %>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div class="card">
+
+<h2>Ordered Products</h2>
+
+<table class="products">
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+
+<th>Quantity</th>
+
+<th>Price</th>
+
+<th>Total</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% order.items.forEach(item=>{ %>
+
+<tr>
+
+<td>
+
+<%= item.product ? item.product.name : "Product Deleted" %>
+
+</td>
+
+<td>
+
+<%= item.quantity %>
+
+</td>
+
+<td>
+
+Rs <%= item.price %>
+
+</td>
+
+<td>
+
+Rs <%= item.price * item.quantity %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+<br>
+
+<div class="info">
+
+<strong>Subtotal:</strong>
+
+Rs <%= order.subtotal %>
+
+</div>
+
+<div class="info">
+
+<strong>Delivery Charges:</strong>
+
+Rs <%= order.deliveryCharge %>
+
+</div>
+
+<div class="info">
+
+<strong>Total Amount:</strong>
+
+Rs <%= order.totalAmount %>
+
+</div>
+
+</div>   
+
+<br><br>
+
+<div class="card">
+
+<h2>Shipping & Tracking</h2>
+
+<form
+action="/admin/orders/tracking/<%= order._id %>"
+method="POST">
+
+<div class="info">
+
+<strong>Tracking Number</strong><br><br>
+
+<input
+type="text"
+name="trackingNumber"
+value="<%= order.trackingNumber || '' %>"
+style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+</div>
+
+<br>
+
+<div class="info">
+
+<strong>Courier Company</strong><br><br>
+
+<input
+type="text"
+name="courierCompany"
+value="<%= order.courierCompany || '' %>"
+style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+</div>
+
+<br>
+
+<div class="info">
+
+<strong>Shipping Date</strong><br><br>
+
+<input
+type="date"
+name="shippingDate"
+value="<%= order.shippingDate ? order.shippingDate.toISOString().split('T')[0] : '' %>"
+style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+</div>
+
+<br>
+
+<div class="info">
+
+<strong>Delivered Date</strong><br><br>
+
+<input
+type="date"
+name="deliveredDate"
+value="<%= order.deliveredDate ? order.deliveredDate.toISOString().split('T')[0] : '' %>"
+style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;">
+
+</div>
+
+<br>
+
+<div class="info">
+
+<strong>Admin Notes</strong><br><br>
+
+<textarea
+name="adminNotes"
+rows="6"
+style="width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;resize:vertical;"><%= order.adminNotes || "" %></textarea>
+
+</div>
+
+<br>
+
+<button
+type="submit"
+style="background:#27ae60;color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:16px;cursor:pointer;">
+
+Update Tracking
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+
+</html>

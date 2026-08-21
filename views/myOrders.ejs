@@ -1,0 +1,21 @@
+<h1>My Orders</h1>
+
+<% orders.forEach(order=>{ %>
+
+<div class="dashboard-box">
+
+<h3>Status : <%= order.status %></h3>
+
+<h4>Total : Rs <%= order.totalPrice %></h4>
+
+<p>
+
+Placed :
+
+<%= order.createdAt.toDateString() %>
+
+</p>
+
+</div>
+
+<% }) %>

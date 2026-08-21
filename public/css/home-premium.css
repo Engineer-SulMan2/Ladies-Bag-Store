@@ -1,0 +1,394 @@
+/* ==========================================
+   HOME PAGE — PREMIUM LAYOUT ENHANCEMENTS
+   (loaded after style.css — same color palette,
+   just more premium spacing / structure)
+========================================== */
+
+/* -------- Section Kickers (auto-added via CSS, no HTML needed) -------- */
+
+.categories .section-title::before,
+.best-sellers .section-title::before,
+.why-us h2::before,
+.testimonial .section-title::before{
+
+    content:"— OUR STORY —";
+    display:block;
+    color:#b76e79;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:3px;
+    margin-bottom:12px;
+
+}
+
+.categories .section-title::before{
+    content:"— SHOP BY STYLE —";
+}
+
+.best-sellers .section-title::before{
+    content:"— TRENDING NOW —";
+}
+
+.why-us h2::before{
+    content:"— OUR PROMISE —";
+    text-align:center;
+}
+
+.testimonial .section-title::before{
+    content:"— TESTIMONIALS —";
+}
+
+/* ==========================================
+   HERO — PREMIUM
+========================================== */
+
+.hero{
+    position:relative;
+    overflow:visible;
+}
+
+.hero::before{
+
+    content:"";
+    position:absolute;
+    top:-60px;
+    right:-80px;
+    width:480px;
+    height:480px;
+    background:radial-gradient(circle,rgba(183,110,121,.14),transparent 70%);
+    border-radius:50%;
+    z-index:0;
+    pointer-events:none;
+
+}
+
+.hero-content,
+.hero-image{
+    position:relative;
+    z-index:1;
+}
+
+.hero-tag{
+    box-shadow:0 8px 20px rgba(183,110,121,.18);
+}
+
+.hero-content h1{
+    position:relative;
+}
+
+.hero-image img{
+    filter:drop-shadow(0 30px 40px rgba(0,0,0,.18));
+}
+
+.hero-trust{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-top:40px;
+}
+
+.hero-trust .stars{
+    color:#b76e79;
+    font-size:16px;
+    letter-spacing:2px;
+}
+
+.hero-trust p{
+    font-size:14px;
+    color:#555;
+    margin:0;
+}
+
+.hero-trust strong{
+    color:#222;
+}
+
+/* ==========================================
+   FEATURES — ICON CIRCLES
+========================================== */
+
+.feature{
+    position:relative;
+}
+
+.feature-icon{
+
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 22px;
+    box-shadow:0 12px 25px rgba(183,110,121,.3);
+
+}
+
+.feature-icon i{
+
+    font-size:30px;
+    color:#fff;
+    margin:0;
+
+}
+
+/* ==========================================
+   CATEGORIES — OVERLAY TILES
+========================================== */
+
+.category-card{
+    position:relative;
+}
+
+.category-card img{
+    transition:.5s ease;
+}
+
+.category-card:hover img{
+    transform:scale(1.08);
+}
+
+.category-overlay{
+
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:26px 22px;
+    background:linear-gradient(to top,rgba(17,17,17,.85) 10%,rgba(17,17,17,0) 100%);
+    text-align:left;
+
+}
+
+.category-overlay h3{
+
+    color:#fff;
+    font-size:22px;
+    margin-bottom:6px;
+    padding:0;
+
+}
+
+.category-overlay span{
+
+    color:#f2d9dd;
+    font-size:14px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:.3s;
+
+}
+
+.category-card:hover .category-overlay span{
+
+    gap:10px;
+    color:#fff;
+
+}
+
+/* remove the old plain h3 spacing since it's now inside the overlay */
+.category-card h3{
+    padding:0;
+}
+
+/* ==========================================
+   OFFER — DECORATIVE
+========================================== */
+
+.offer{
+    position:relative;
+    padding:90px 8%;
+    overflow:hidden;
+}
+
+.offer::before{
+
+    content:"";
+    position:absolute;
+    top:-40%;
+    left:-10%;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,.08);
+    border-radius:50%;
+
+}
+
+.offer::after{
+
+    content:"";
+    position:absolute;
+    bottom:-30%;
+    right:-5%;
+    width:220px;
+    height:220px;
+    background:rgba(255,255,255,.06);
+    border-radius:50%;
+
+}
+
+.offer h4{
+
+    display:inline-block;
+    padding:8px 20px;
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:30px;
+    font-size:13px;
+
+}
+
+/* ==========================================
+   WHY US — ICON BADGE CARDS
+========================================== */
+
+.why-us h2{
+    text-align:center;
+}
+
+.why-grid > div{
+    position:relative;
+    padding-top:45px;
+}
+
+.why-grid i{
+
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#fdf1f2;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+
+}
+
+/* ==========================================
+   TESTIMONIAL — QUOTE CARD
+========================================== */
+
+.review{
+
+    position:relative;
+    text-align:center;
+    padding:55px 45px 40px;
+
+}
+
+.review .quote-icon{
+
+    position:absolute;
+    top:-24px;
+    left:50%;
+    transform:translateX(-50%);
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#b76e79;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    box-shadow:0 10px 25px rgba(183,110,121,.35);
+
+}
+
+.review .stars{
+
+    color:#d4af37;
+    letter-spacing:4px;
+    font-size:16px;
+    margin-bottom:5px;
+    display:block;
+
+}
+
+.review .reviewer{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    margin-top:25px;
+
+}
+
+.review .avatar{
+
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:15px;
+
+}
+
+.review h4{
+    margin:0;
+    font-size:17px;
+}
+
+/* ==========================================
+   NEWSLETTER — SPLIT CARD
+========================================== */
+
+.newsletter{
+    padding:0 8% 90px;
+}
+
+.newsletter-card{
+
+    max-width:1100px;
+    margin:auto;
+    background:linear-gradient(135deg,#fff,#fdf6f7);
+    border:1px solid #f2e2e4;
+    border-radius:28px;
+    padding:60px 50px;
+    text-align:center;
+    box-shadow:0 25px 55px rgba(0,0,0,.06);
+
+}
+
+.newsletter-icon{
+
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    margin:0 auto 22px;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .category-overlay h3{
+        font-size:18px;
+    }
+
+    .newsletter-card{
+        padding:45px 25px;
+    }
+
+    .hero::before{
+        display:none;
+    }
+
+}

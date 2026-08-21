@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Success | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+body{
+
+background:#f5f5f5;
+font-family:'Poppins',Arial,sans-serif;
+
+}
+
+.success-page{
+
+padding:100px 20px 90px;
+
+}
+
+.success-card{
+
+max-width:900px;
+margin:auto;
+background:#fff;
+border-radius:26px;
+padding:55px 50px;
+box-shadow:0 25px 60px rgba(0,0,0,.08);
+animation:fade .7s ease;
+position:relative;
+overflow:hidden;
+
+}
+
+.success-card::before{
+
+    content:"";
+    position:absolute;
+    top:-40%;
+    right:-15%;
+    width:320px;
+    height:320px;
+    background:rgba(39,174,96,.06);
+    border-radius:50%;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.icon-wrapper{
+
+    position:relative;
+    z-index:1;
+    width:110px;
+    height:110px;
+    margin:0 auto 28px;
+
+}
+
+.icon{
+
+width:110px;
+height:110px;
+border-radius:50%;
+background:linear-gradient(135deg,#2ecc71,#219150);
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 20px 45px rgba(46,204,113,.35);
+position:relative;
+z-index:1;
+
+}
+
+.icon i{
+
+font-size:50px;
+color:#fff;
+
+}
+
+.icon-ring{
+
+    position:absolute;
+    inset:-10px;
+    border:2px solid rgba(46,204,113,.25);
+    border-radius:50%;
+
+}
+
+h1{
+
+text-align:center;
+margin-bottom:10px;
+color:#111;
+font-size:36px;
+position:relative;
+z-index:1;
+
+}
+
+.subtitle{
+
+text-align:center;
+color:#666;
+margin-bottom:15px;
+font-size:16px;
+position:relative;
+z-index:1;
+
+}
+
+.confetti{
+    text-align:center;
+    font-size:26px;
+    margin-bottom:15px;
+}
+
+/* ---------------------------
+   Tracking Steps
+--------------------------- */
+
+.success-steps{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    max-width:520px;
+    margin:35px auto 45px;
+    position:relative;
+    z-index:1;
+}
+
+.success-step{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    position:relative;
+    flex:1;
+}
+
+.success-step .step-circle{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#fff;
+    border:2px solid #e5e5e5;
+    color:#bbb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    z-index:1;
+}
+
+.success-step span{
+    font-size:12px;
+    font-weight:600;
+    color:#999;
+}
+
+.success-step.done .step-circle{
+    background:#27ae60;
+    border-color:#27ae60;
+    color:#fff;
+}
+
+.success-step.done span{
+    color:#27ae60;
+}
+
+.success-step::before{
+    content:"";
+    position:absolute;
+    top:18px;
+    left:-50%;
+    width:100%;
+    height:2px;
+    background:#e5e5e5;
+    z-index:0;
+}
+
+.success-step:first-child::before{
+    display:none;
+}
+
+/* ---------------------------
+   Info Grid
+--------------------------- */
+
+.info{
+
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:16px;
+margin-bottom:30px;
+position:relative;
+z-index:1;
+
+}
+
+.box{
+
+background:#fafafa;
+padding:20px;
+border-radius:14px;
+border:1px solid #f0f0f0;
+display:flex;
+align-items:flex-start;
+gap:14px;
+transition:.25s;
+
+}
+
+.box:hover{
+
+background:#fdf8f8;
+border-color:#f0dde0;
+
+}
+
+.box .box-icon{
+
+width:42px;
+height:42px;
+border-radius:12px;
+background:#fdf1f2;
+color:#b76e79;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:16px;
+flex-shrink:0;
+
+}
+
+.box h4{
+
+margin-bottom:5px;
+color:#999;
+font-size:12.5px;
+text-transform:uppercase;
+letter-spacing:.5px;
+
+}
+
+.box p{
+
+font-size:15.5px;
+font-weight:700;
+color:#222;
+
+}
+
+.status{
+
+display:inline-block;
+background:linear-gradient(135deg,#27ae60,#1e8449);
+color:#fff;
+padding:6px 16px;
+border-radius:25px;
+font-size:13px;
+font-weight:700;
+
+}
+
+.buttons{
+
+display:flex;
+justify-content:center;
+gap:18px;
+margin-top:35px;
+position:relative;
+z-index:1;
+flex-wrap:wrap;
+
+}
+
+.btn{
+
+padding:15px 30px;
+text-decoration:none;
+border-radius:30px;
+font-weight:700;
+transition:.3s;
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-size:14.5px;
+
+}
+
+.shop{
+
+background:linear-gradient(135deg,#111,#333);
+color:#fff;
+box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+}
+
+.orders{
+
+background:linear-gradient(135deg,#d4af37,#b89218);
+color:#fff;
+box-shadow:0 12px 25px rgba(212,175,55,.3);
+
+}
+
+.shop:hover,
+.orders:hover{
+
+transform:translateY(-4px);
+
+}
+
+.message{
+
+margin-top:35px;
+background:#f4fbf6;
+padding:24px 26px;
+border-left:4px solid #27ae60;
+border-radius:14px;
+position:relative;
+z-index:1;
+
+}
+
+.message h3{
+
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:10px;
+color:#1e8449;
+font-size:17px;
+
+}
+
+.message p{
+    color:#555;
+    line-height:1.8;
+    font-size:14.5px;
+}
+
+@media(max-width:768px){
+
+.success-card{
+    padding:40px 25px;
+}
+
+.info{
+
+grid-template-columns:1fr;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+}
+
+.btn{
+    justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<%- include("partials/navbar") %>
+
+<div class="success-page">
+
+<div class="success-card">
+
+<div class="icon-wrapper">
+    <div class="icon-ring"></div>
+    <div class="icon">
+        <i class="fas fa-check"></i>
+    </div>
+</div>
+
+<h1>Order Placed Successfully</h1>
+
+<div class="confetti">🎉</div>
+
+<p class="subtitle">
+    Thank you for shopping with <strong>LuxeBags</strong>.
+</p>
+
+<div class="success-steps">
+
+    <div class="success-step done">
+        <div class="step-circle"><i class="fas fa-check"></i></div>
+        <span>Placed</span>
+    </div>
+
+    <div class="success-step">
+        <div class="step-circle">2</div>
+        <span>Processing</span>
+    </div>
+
+    <div class="success-step">
+        <div class="step-circle">3</div>
+        <span>Shipped</span>
+    </div>
+
+    <div class="success-step">
+        <div class="step-circle">4</div>
+        <span>Delivered</span>
+    </div>
+
+</div>
+
+<div class="info">
+
+<div class="box">
+    <div class="box-icon"><i class="fas fa-hashtag"></i></div>
+    <div>
+        <h4>Order ID</h4>
+        <p>#<%= order._id %></p>
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-icon"><i class="fas fa-user"></i></div>
+    <div>
+        <h4>Customer</h4>
+        <p><%= order.customerName %></p>
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-icon"><i class="fas fa-sack-dollar"></i></div>
+    <div>
+        <h4>Total Amount</h4>
+        <p>Rs <%= order.totalAmount %></p>
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-icon"><i class="fas fa-credit-card"></i></div>
+    <div>
+        <h4>Payment</h4>
+        <p><%= order.paymentMethod %></p>
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-icon"><i class="fas fa-truck"></i></div>
+    <div>
+        <h4>Order Status</h4>
+        <p><span class="status"><%= order.orderStatus %></span></p>
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-icon"><i class="fas fa-location-dot"></i></div>
+    <div>
+        <h4>Delivery Address</h4>
+        <p><%= order.address %>, <%= order.city %></p>
+    </div>
+</div>
+
+</div>
+
+<div class="message">
+
+<h3><i class="fas fa-box-open"></i> What's Next?</h3>
+
+<p>
+    Your order has been received successfully.
+    A confirmation email has been sent to your registered email address.
+    Our team will verify your order and begin processing it shortly.
+    Estimated Delivery: <strong>3–5 Business Days</strong>
+</p>
+
+</div>
+
+<div class="buttons">
+
+<a href="/shop" class="btn shop">
+    <i class="fas fa-bag-shopping"></i>
+    Continue Shopping
+</a>
+
+<a href="/orders" class="btn orders">
+    <i class="fas fa-list"></i>
+    View My Orders
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<%- include("partials/footer") %>
+
+</body>
+
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Orders | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:'Poppins',Arial,Helvetica,sans-serif;
+}
+
+.admin-container{
+    width:94%;
+    max-width:1700px;
+    margin:110px auto 80px;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:12px;
+    padding-bottom:25px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.header-text h1{
+    color:#111;
+    font-size:30px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.header-text h1 i{
+    color:#b76e79;
+    font-size:24px;
+}
+
+.header-text p{
+    color:#888;
+    font-size:14px;
+    margin-top:4px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.admin-search-form{
+    display:flex;
+    gap:10px;
+}
+
+.admin-search-form input{
+    width:260px;
+    padding:12px 18px;
+    border:1.5px solid #eee;
+    border-radius:30px;
+    outline:none;
+    font-size:14px;
+    transition:.25s;
+}
+
+.admin-search-form input:focus{
+    border-color:#b76e79;
+}
+
+.admin-search-form button{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:#111;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.admin-search-form button:hover{
+    background:#b76e79;
+}
+
+.stats-btn{
+    background:linear-gradient(135deg,#2ecc71,#219150);
+    color:#fff;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:.3s;
+    box-shadow:0 10px 22px rgba(46,204,113,.3);
+}
+
+.stats-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px rgba(46,204,113,.4);
+}
+
+.filters{
+    margin:22px 0 28px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.filters a{
+    display:inline-block;
+    padding:10px 20px;
+    background:#fff;
+    border:1.5px solid #eee;
+    color:#555;
+    text-decoration:none;
+    border-radius:30px;
+    font-size:13.5px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.filters a:hover{
+    border-color:#b76e79;
+    color:#b76e79;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+    color:#fff;
+    padding:18px;
+    white-space:nowrap;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    font-weight:600;
+}
+
+td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #f2f2f2;
+    white-space:nowrap;
+    font-size:14px;
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+tbody tr{
+    transition:.2s;
+}
+
+tbody tr:hover{
+    background:#fdf8f8;
+}
+
+td small{
+    color:#999;
+}
+
+.status{
+    display:inline-block;
+    color:#fff;
+    padding:7px 16px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.Pending{background:linear-gradient(135deg,#f39c12,#d4820c);}
+.Confirmed{background:linear-gradient(135deg,#3498db,#2578b5);}
+.Processing{background:linear-gradient(135deg,#2980b9,#1f6497);}
+.Packed{background:linear-gradient(135deg,#16a085,#0f7c68);}
+.Shipped{background:linear-gradient(135deg,#8e44ad,#6f3488);}
+.Delivered{background:linear-gradient(135deg,#27ae60,#1e8449);}
+.Cancelled{background:linear-gradient(135deg,#e74c3c,#c0392b);}
+.Returned{background:linear-gradient(135deg,#7f8c8d,#616a6b);}
+.Refunded{background:linear-gradient(135deg,#34495e,#212f3c);}
+.Out{background:linear-gradient(135deg,#9b59b6,#7d3c98);}
+
+.payment-status{
+    display:inline-block;
+    padding:7px 16px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+}
+
+.Pending-Verification{background:linear-gradient(135deg,#f39c12,#d4820c);}
+.Verified{background:linear-gradient(135deg,#27ae60,#1e8449);}
+.Rejected{background:linear-gradient(135deg,#e74c3c,#c0392b);}
+.Cash-on-Delivery{background:linear-gradient(135deg,#3498db,#2578b5);}
+
+select{
+    padding:10px 12px;
+    border-radius:10px;
+    border:1.5px solid #eee;
+    font-size:13px;
+    outline:none;
+    cursor:pointer;
+}
+
+select:focus{
+    border-color:#b76e79;
+}
+
+button{
+    cursor:pointer;
+}
+
+.update-btn{
+    background:#3498db;
+    color:#fff;
+    border:none;
+    padding:9px 16px;
+    border-radius:20px;
+    font-size:12.5px;
+    font-weight:600;
+    margin-top:10px;
+    transition:.25s;
+}
+
+.update-btn:hover{
+    background:#2578b5;
+}
+
+.icon-action{
+    width:36px;
+    height:36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    text-decoration:none;
+    border:none;
+    transition:.3s;
+    font-size:14px;
+}
+
+.verify-btn{
+    background:#e6f9ee;
+    color:#27ae60;
+}
+
+.verify-btn:hover{
+    background:#27ae60;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+.reject-btn{
+    background:#fdeaec;
+    color:#e74c3c;
+}
+
+.reject-btn:hover{
+    background:#e74c3c;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+.view-btn{
+    background:#e6f9ee;
+    color:#27ae60;
+}
+
+.view-btn:hover{
+    background:#27ae60;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+.receipt-btn{
+    background:#f3e8fb;
+    color:#8e44ad;
+}
+
+.receipt-btn:hover{
+    background:#8e44ad;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+.receipt-link{
+    background:#f3e8fb;
+    color:#8e44ad;
+    text-decoration:none;
+    padding:9px 16px;
+    border-radius:20px;
+    font-size:12.5px;
+    font-weight:600;
+    display:inline-block;
+    transition:.25s;
+}
+
+.receipt-link:hover{
+    background:#8e44ad;
+    color:#fff;
+}
+
+.delete-btn{
+    background:#fdeaec;
+    color:#e74c3c;
+}
+
+.delete-btn:hover{
+    background:#e74c3c;
+    color:#fff;
+    transform:translateY(-3px);
+}
+
+.action-group{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+}
+
+.empty{
+    padding:70px 20px;
+    text-align:center;
+}
+
+.empty i{
+    font-size:50px;
+    color:#b76e79;
+    margin-bottom:15px;
+    display:block;
+}
+
+.empty span{
+    font-size:17px;
+    color:#666;
+    font-weight:600;
+}
+
+@media(max-width:768px){
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .admin-search-form input{
+        width:180px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="admin-container">
+
+<div class="header">
+
+<div class="header-text">
+
+<h1><i class="fa-solid fa-truck"></i> Orders Management</h1>
+
+<p>View, update and track all customer orders</p>
+
+</div>
+
+<div class="header-right">
+
+<form action="/admin/orders/search" class="admin-search-form">
+
+<input
+type="text"
+name="search"
+placeholder="Search customer">
+
+<button type="submit">
+<i class="fas fa-search"></i>
+</button>
+
+</form>
+
+<a href="/admin/orders/stats" class="stats-btn">
+<i class="fas fa-chart-line"></i>
+Order Statistics
+</a>
+
+</div>
+
+</div>
+
+<div class="filters">
+
+<a href="/admin/orders">All</a>
+
+<a href="/admin/orders/status/Pending">Pending</a>
+
+<a href="/admin/orders/status/Confirmed">Confirmed</a>
+
+<a href="/admin/orders/status/Processing">Processing</a>
+
+<a href="/admin/orders/status/Packed">Packed</a>
+
+<a href="/admin/orders/status/Shipped">Shipped</a>
+
+<a href="/admin/orders/status/Out For Delivery">Out For Delivery</a>
+
+<a href="/admin/orders/status/Delivered">Delivered</a>
+
+<a href="/admin/orders/status/Cancelled">Cancelled</a>
+
+<a href="/admin/orders/status/Returned">Returned</a>
+
+<a href="/admin/orders/status/Refunded">Refunded</a>
+
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Customer</th>
+<th>Phone</th>
+<th>Total</th>
+<th>Payment</th>
+<th>Payment Status</th>
+<th>Transaction</th>
+<th>Receipt</th>
+<th>Order Status</th>
+<th>Update</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% if(orders && orders.length){ %>
+
+<% orders.forEach(order=>{ %>
+
+<tr>
+
+    <td>
+
+<%= order.customerName %>
+
+<br>
+
+<small><%= order.email %></small>
+
+</td>
+
+<td>
+
+<%= order.phone %>
+
+</td>
+
+<td>
+
+Rs <%= order.totalAmount %>
+
+</td>
+
+<td>
+
+<strong><%= order.paymentMethod %></strong>
+
+</td>
+
+<td>
+
+<span class="payment-status <%= order.paymentStatus.replace(/\s+/g,'-') %>">
+
+<%= order.paymentStatus %>
+
+</span>
+
+</td>
+
+<td>
+
+<% if(order.transactionId){ %>
+
+<%= order.transactionId %>
+
+<% }else if(order.jazzTransaction){ %>
+
+<%= order.jazzTransaction %>
+
+<% }else if(order.easyTransaction){ %>
+
+<%= order.easyTransaction %>
+
+<% }else{ %>
+
+--
+
+<% } %>
+
+</td>
+
+<td>
+
+<% if(order.bankReceipt || order.jazzReceipt || order.easyReceipt){ %>
+
+<a href="/admin/orders/receipt/<%= order._id %>" class="receipt-link">View Receipt</a>
+
+<% }else{ %>
+
+No Receipt
+
+<% } %>
+
+</td>
+
+<td>
+
+<span class="status <%= order.orderStatus.replace(/\s+/g,'-') %>">
+
+<%= order.orderStatus %>
+
+</span>
+
+</td>
+
+<td>
+
+<form
+action="/admin/orders/update/<%= order._id %>"
+method="POST">
+
+<select name="status">
+
+<option value="Pending" <%= order.orderStatus==="Pending"?"selected":"" %>>
+Pending
+</option>
+
+<option value="Confirmed" <%= order.orderStatus==="Confirmed"?"selected":"" %>>
+Confirmed
+</option>
+
+<option value="Payment Verified" <%= order.orderStatus==="Payment Verified"?"selected":"" %>>
+Payment Verified
+</option>
+
+<option value="Processing" <%= order.orderStatus==="Processing"?"selected":"" %>>
+Processing
+</option>
+
+<option value="Packed" <%= order.orderStatus==="Packed"?"selected":"" %>>
+Packed
+</option>
+
+<option value="Shipped" <%= order.orderStatus==="Shipped"?"selected":"" %>>
+Shipped
+</option>
+
+<option value="Out For Delivery" <%= order.orderStatus==="Out For Delivery"?"selected":"" %>>
+Out For Delivery
+</option>
+
+<option value="Delivered" <%= order.orderStatus==="Delivered"?"selected":"" %>>
+Delivered
+</option>
+
+<option value="Cancelled" <%= order.orderStatus==="Cancelled"?"selected":"" %>>
+Cancelled
+</option>
+
+<option value="Returned" <%= order.orderStatus==="Returned"?"selected":"" %>>
+Returned
+</option>
+
+<option value="Refunded" <%= order.orderStatus==="Refunded"?"selected":"" %>>
+Refunded
+</option>
+
+</select>
+
+<br>
+
+<button type="submit" class="update-btn">Update</button>
+
+</form>
+
+</td>
+
+<td>
+
+<% if(order.paymentMethod !== "Cash On Delivery"){ %>
+
+    <% if(order.paymentStatus==="Pending Verification"){ %>
+
+        <div class="action-group">
+
+        <form action="/admin/orders/payment/<%= order._id %>" method="POST">
+            <input type="hidden" name="paymentStatus" value="Verified">
+            <button type="submit" class="icon-action verify-btn" title="Verify Payment">
+                <i class="fas fa-check"></i>
+            </button>
+        </form>
+
+        <form action="/admin/orders/payment/<%= order._id %>" method="POST">
+            <input type="hidden" name="paymentStatus" value="Rejected">
+            <button type="submit" class="icon-action reject-btn" title="Reject Payment">
+                <i class="fas fa-times"></i>
+            </button>
+        </form>
+
+        </div>
+
+    <% }else{ %>
+
+        <strong>
+
+        <%= order.paymentStatus %>
+
+        </strong>
+
+    <% } %>
+
+<% }else{ %>
+
+Cash On Delivery
+
+<% } %>
+
+</td>
+
+<td>
+
+<div class="action-group">
+
+<a href="/admin/orders/<%= order._id %>" class="icon-action view-btn" title="View Order">
+    <i class="fas fa-eye"></i>
+</a>
+
+<a href="/admin/orders/<%= order._id %>" class="icon-action receipt-btn" title="Tracking">
+    <i class="fas fa-truck-fast"></i>
+</a>
+
+<a href="/admin/orders/delete/<%= order._id %>" class="icon-action delete-btn" title="Delete Order" onclick="return confirm('Delete this order?')">
+    <i class="fas fa-trash"></i>
+</a>
+
+</div>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+<% }else{ %>
+
+<tr>
+
+<td colspan="10" class="empty">
+
+<i class="fas fa-inbox"></i>
+<span>No Orders Found</span>
+
+</td>
+
+</tr>
+
+<% } %>
+
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+<script>
+
+document.querySelectorAll(".delete-btn").forEach(button=>{
+
+    button.addEventListener("click",function(e){
+
+        if(!confirm("Are you sure you want to delete this order?")){
+
+            e.preventDefault();
+
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".verify-btn").forEach(button=>{
+
+    button.addEventListener("click",function(e){
+
+        if(!confirm("Verify this payment?")){
+
+            e.preventDefault();
+
+        }
+
+    });
+
+});
+
+document.querySelectorAll(".reject-btn").forEach(button=>{
+
+    button.addEventListener("click",function(e){
+
+        if(!confirm("Reject this payment?")){
+
+            e.preventDefault();
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>

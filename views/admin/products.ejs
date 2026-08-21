@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Products | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("added") === "true") {
+
+    alert("✅ Product has been added successfully.");
+
+    window.history.replaceState({}, document.title, "/admin/products");
+
+}
+
+if (params.get("updated") === "true") {
+
+    alert("✅ Product has been updated successfully.");
+
+    window.history.replaceState({}, document.title, "/admin/products");
+
+}
+
+</script>
+
+
+
+<%- include("../partials/navbar") %>
+
+<section class="admin-products">
+
+<div class="container">
+
+<div class="page-header">
+
+<h1>
+<i class="fa-solid fa-box-open"></i>
+Manage Products
+</h1>
+
+<a href="/admin/add-product" class="add-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Product
+
+</a>
+
+</div>
+
+<div class="table-wrapper">
+
+<table class="product-table">
+
+<thead>
+
+<tr>
+
+<th>Image</th>
+<th>Name</th>
+<th>Category</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<% products.forEach(product=>{ %>
+
+<tr>
+
+<td>
+
+<% if(product.image){ %>
+
+<img src="<%= product.image %>" class="product-img">
+
+<% } else { %>
+
+No Image
+
+<% } %>
+
+</td>
+
+<td><%= product.name %></td>
+
+<td><%= product.category %></td>
+
+<td>
+
+Rs <%= product.price.toLocaleString() %>
+
+</td>
+
+<td>
+
+<span class="stock-badge">
+
+<%= product.stock %>
+
+</span>
+
+</td>
+
+<td>
+
+<a href="/admin/edit-product/<%= product._id %>" class="edit-btn">
+
+<i class="fa-solid fa-pen"></i>
+
+</a>
+
+<a href="/admin/delete-product/<%= product._id %>"
+
+onclick="return confirm('Delete this product?')"
+
+class="delete-btn">
+
+<i class="fa-solid fa-trash"></i>
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<%- include("../partials/footer") %>
+
+</body>
+
+</html>

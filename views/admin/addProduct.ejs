@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Product | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<section class="admin-form-section">
+
+    <div class="admin-form-card">
+
+        <div class="form-header">
+
+            <div class="form-icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <h1>Add New Bag</h1>
+
+            <p>Create a new product for your LuxeBags store.</p>
+
+        </div>
+
+        <form
+            action="/admin/add-product"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <div class="form-section-label">Basic Information</div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Bag Name</label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter Bag Name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Brand</label>
+
+                    <input
+                        type="text"
+                        name="brand"
+                        placeholder="Brand Name"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Category</label>
+
+                    <input
+                        type="text"
+                        name="category"
+                        placeholder="Category"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Collection</label>
+
+                    <select name="collection">
+                        <option value="">-- No Collection --</option>
+                        <option value="Luxury">Luxury</option>
+                        <option value="Premium">Premium</option>
+                        <option value="New Arrival">New Arrival</option>
+                        <option value="Best Seller">Best Seller</option>
+                        <option value="Office Bags">Office Bags</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="form-section-label">Pricing & Inventory</div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Price (Rs)</label>
+
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="Price"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Stock Quantity</label>
+
+                    <input
+                        type="number"
+                        name="stock"
+                        placeholder="Available Stock"
+                        required>
+
+                </div>
+
+            </div>
+
+            <div class="sale-toggle-row">
+
+                <label class="sale-checkbox">
+                    <input type="checkbox" name="onSale" id="onSaleCheckbox">
+                    Put this product on sale
+                </label>
+
+                <div class="form-group discount-field field-hidden" id="discountField">
+
+                    <label>Discount Percent (%)</label>
+
+                    <input
+                        type="number"
+                        name="discountPercent"
+                        min="1"
+                        max="90"
+                        placeholder="e.g. 20">
+
+                </div>
+
+            </div>
+
+            <div class="form-section-label">Media</div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Main Product Image</label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        id="imageInput">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Gallery Images (up to 5)</label>
+
+                    <input
+                        type="file"
+                        name="gallery"
+                        accept="image/*"
+                        multiple
+                        id="galleryInput">
+
+                    <small style="color:#999;margin-top:6px;">
+                        Extra photos shown on the product page (different angles, close-ups, etc.)
+                    </small>
+
+                </div>
+
+            </div>
+
+            <div class="image-preview-area">
+
+                <img
+                    id="previewImage"
+                    src="https://placehold.co/220x220?text=Preview"
+                    alt="Preview">
+
+            </div>
+
+            <div class="gallery-preview-row" id="galleryPreviewRow"></div>
+
+            <div class="form-section-label">Description</div>
+
+            <div class="form-group">
+
+                <label>Short Description</label>
+
+                <textarea
+                    name="shortDescription"
+                    rows="3"
+                    maxlength="150"
+                    placeholder="Write a short description (Maximum 150 characters)"
+                    required></textarea>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Full Description</label>
+
+                <textarea
+                    name="description"
+                    rows="5"
+                    placeholder="Write Product Description"
+                    required></textarea>
+
+            </div>
+
+            <button
+                type="submit"
+                class="save-product-btn">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Product
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script>
+
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("previewImage");
+
+imageInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+    }
+
+});
+
+const galleryInput = document.getElementById("galleryInput");
+const galleryPreviewRow = document.getElementById("galleryPreviewRow");
+
+galleryInput.addEventListener("change", function () {
+
+    galleryPreviewRow.innerHTML = "";
+
+    Array.from(this.files).forEach(file => {
+
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.className = "gallery-preview-thumb";
+
+        galleryPreviewRow.appendChild(img);
+
+    });
+
+});
+
+const onSaleCheckbox = document.getElementById("onSaleCheckbox");
+const discountField = document.getElementById("discountField");
+
+onSaleCheckbox.addEventListener("change", function () {
+
+    discountField.classList.toggle("field-hidden", !this.checked);
+
+    discountField.querySelector("input").required = this.checked;
+
+});
+
+</script>
+
+<%- include("../partials/footer") %>
+
+</body>
+</html>

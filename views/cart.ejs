@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/cart.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <%- include("partials/navbar") %>
+
+    <div class="cart-page">
+
+        <div class="container">
+
+            <!-- ===========================
+                 Progress Steps
+            =========================== -->
+
+            <div class="cart-steps">
+
+                <div class="cart-step active">
+                    <div class="step-circle"><i class="fas fa-bag-shopping"></i></div>
+                    <span>Cart</span>
+                </div>
+
+                <div class="cart-step">
+                    <div class="step-circle">2</div>
+                    <span>Checkout</span>
+                </div>
+
+                <div class="cart-step">
+                    <div class="step-circle">3</div>
+                    <span>Confirmation</span>
+                </div>
+
+            </div>
+
+            <div class="cart-heading-row">
+
+                <h1 class="cart-heading">Shopping Cart</h1>
+
+                <a href="/shop" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+
+            </div>
+
+            <% if(cartItems && cartItems.length){ %>
+
+                <div class="cart-table-wrapper">
+
+                    <table class="cart-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Image</th>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% cartItems.forEach(item=>{ %>
+
+                                <tr>
+
+                                    <td>
+                                        <img src="<%= item.product.image %>" alt="<%= item.product.name %>">
+                                    </td>
+
+                                    <td class="product-name">
+                                        <%= item.product.name %>
+                                    </td>
+
+                                    <td>
+                                        <% if(item.product.onSale && item.product.discountPercent > 0){ %>
+                                            <span class="old-price">Rs <%= item.product.price %></span>
+                                            <span class="sale-price">Rs <%= item.product.salePrice %></span>
+                                        <% } else { %>
+                                            Rs <%= item.product.price %>
+                                        <% } %>
+                                    </td>
+
+                                    <td>
+
+                                        <div class="qty-stepper">
+
+                                            <a href="/cart/decrease/<%= item._id %>" class="qty-btn">−</a>
+
+                                            <span class="qty-value"><%= item.quantity %></span>
+
+                                            <a href="/cart/increase/<%= item._id %>" class="qty-btn">+</a>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="subtotal">
+                                        Rs <%= item.product.salePrice * item.quantity %>
+                                    </td>
+
+                                    <td>
+
+                                        <a href="/cart/delete/<%= item._id %>" class="delete-link"
+                                            onclick="return confirm('Remove this item from your cart?')">
+                                            <i class="fas fa-trash-alt"></i> Delete
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="cart-summary">
+
+                    <div class="cart-summary-info">
+
+                        <span class="label">Order Total</span>
+                        <h2>Rs <%= total %></h2>
+                        <p><i class="fas fa-truck-fast"></i> Free delivery on all orders</p>
+
+                    </div>
+
+                    <a href="/checkout" class="btn">
+                        Proceed To Checkout <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="cart-trust">
+
+                    <div class="trust-item">
+                        <i class="fas fa-shield-halved"></i>
+                        Secure Checkout
+                    </div>
+
+                    <div class="trust-item">
+                        <i class="fas fa-rotate-left"></i>
+                        Easy Returns
+                    </div>
+
+                    <div class="trust-item">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Cash On Delivery
+                    </div>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-cart">
+
+                    <i class="fas fa-shopping-bag"></i>
+
+                    <h2>Your cart is empty</h2>
+
+                    <p>Looks like you haven't added anything to your cart yet.</p>
+
+                    <button type="button" class="btn" onclick="emptyCartAlert()">
+                        Proceed To Checkout
+                    </button>
+
+                    <a href="/shop" class="btn btn-outline">
+                        Continue Shopping
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+    <%- include("partials/footer") %>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+
+        function emptyCartAlert() {
+
+            Swal.fire({
+
+                icon: "warning",
+
+                title: "Cart is Empty",
+
+                text: "Please add at least one product before proceeding to checkout.",
+
+                confirmButtonText: "Go Shopping",
+
+                confirmButtonColor: "#b76e79"
+
+            }).then(() => {
+
+                window.location.href = "/shop";
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

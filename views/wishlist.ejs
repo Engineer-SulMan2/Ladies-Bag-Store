@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wishlist | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<%- include("partials/navbar") %>
+
+<section class="wishlist-page">
+
+    <div class="container">
+
+        <div class="wishlist-header">
+
+            <span class="wishlist-kicker">— SAVED FOR LATER —</span>
+
+            <h1>My Wishlist</h1>
+
+            <% if(items && items.length){ %>
+
+                <p class="wishlist-count">
+                    <%= items.length %> item<%= items.length !== 1 ? 's' : '' %> saved
+                </p>
+
+            <% } %>
+
+        </div>
+
+        <% if(items && items.length){ %>
+
+            <div class="wishlist-grid">
+
+                <% items.forEach(item => { %>
+
+                    <% if(item.product){ %>
+
+                        <div class="wishlist-card">
+
+                            <div class="wishlist-card-image">
+
+                                <a href="/products/<%= item.product._id %>">
+                                    <img src="<%= item.product.image %>" alt="<%= item.product.name %>">
+                                </a>
+
+                                <% if(item.product.onSale && item.product.discountPercent > 0){ %>
+                                    <span class="sale-badge"><%= item.product.discountPercent %>% OFF</span>
+                                <% } %>
+
+                                <a href="/wishlist/delete/<%= item._id %>" class="wishlist-remove" title="Remove from Wishlist">
+                                    <i class="fas fa-heart"></i>
+                                </a>
+
+                            </div>
+
+                            <div class="wishlist-card-body">
+
+                                <p class="wishlist-brand"><%= item.product.brand %></p>
+
+                                <h3>
+                                    <a href="/products/<%= item.product._id %>">
+                                        <%= item.product.name %>
+                                    </a>
+                                </h3>
+
+                                <div class="wishlist-price">
+
+                                    <% if(item.product.onSale && item.product.discountPercent > 0){ %>
+
+                                        <span class="old-price">Rs. <%= item.product.price %></span>
+                                        <span class="sale-price">Rs. <%= item.product.salePrice %></span>
+
+                                    <% } else { %>
+
+                                        Rs. <%= item.product.price %>
+
+                                    <% } %>
+
+                                </div>
+
+                                <div class="wishlist-actions">
+
+                                    <a href="/cart/add/<%= item.product._id %>" class="cart-btn">
+                                        <i class="fas fa-bag-shopping"></i> Add To Cart
+                                    </a>
+
+                                    <a href="/wishlist/delete/<%= item._id %>" class="wishlist-delete-btn" title="Remove">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <% } %>
+
+                <% }) %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="wishlist-empty">
+
+                <i class="fa-solid fa-heart-crack"></i>
+
+                <h2>Your Wishlist is Empty</h2>
+
+                <p>Save your favourite bags here so you never lose track of them.</p>
+
+                <a href="/shop" class="btn">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>
+
+<script src="/js/main.js"></script>
+
+</body>
+
+</html>

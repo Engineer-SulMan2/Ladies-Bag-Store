@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+.profile-page{
+    padding:110px 8% 90px;
+    background:#faf8f8;
+    min-height:80vh;
+}
+
+.profile-page .container{
+    max-width:1000px;
+    margin:auto;
+}
+
+.profile-header{
+    background:#fff;
+    border-radius:22px;
+    padding:40px;
+    display:flex;
+    align-items:center;
+    gap:26px;
+    box-shadow:0 20px 50px rgba(0,0,0,.06);
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.profile-avatar{
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+    color:#fff;
+    font-size:32px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.profile-info h1{
+    font-size:26px;
+    color:#222;
+    margin-bottom:6px;
+}
+
+.profile-info p{
+    color:#888;
+    font-size:14.5px;
+}
+
+.profile-info .member-since{
+    margin-top:6px;
+    font-size:13px;
+    color:#b76e79;
+    font-weight:600;
+}
+
+.profile-logout{
+    margin-left:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:#fdeaec;
+    color:#e63946;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:600;
+    font-size:14px;
+    transition:.25s;
+}
+
+.profile-logout:hover{
+    background:#e63946;
+    color:#fff;
+}
+
+.profile-stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:18px;
+    padding:26px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    box-shadow:0 15px 35px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-icon{
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    color:#fff;
+    flex-shrink:0;
+}
+
+.stat-icon.orders{ background:linear-gradient(135deg,#3498db,#2578b5); }
+.stat-icon.wishlist{ background:linear-gradient(135deg,#e63946,#c22836); }
+
+.stat-card h2{
+    font-size:26px;
+    color:#111;
+}
+
+.stat-card p{
+    font-size:13px;
+    color:#888;
+}
+
+.profile-section{
+    background:#fff;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 20px 50px rgba(0,0,0,.06);
+    margin-bottom:30px;
+}
+
+.profile-section-title{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+}
+
+.profile-section-title h3{
+    font-size:19px;
+    color:#222;
+}
+
+.view-all-link{
+    font-size:13.5px;
+    color:#b76e79;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+
+.order-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid #f2f2f2;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.order-row:last-child{
+    border-bottom:none;
+}
+
+.order-id{
+    font-weight:600;
+    color:#222;
+    font-size:14.5px;
+}
+
+.order-date{
+    font-size:12.5px;
+    color:#999;
+}
+
+.order-amount{
+    font-weight:700;
+    color:#111;
+}
+
+.order-badge{
+    display:inline-block;
+    padding:6px 16px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+}
+
+.profile-empty{
+    text-align:center;
+    color:#888;
+    padding:30px 0;
+    font-size:14.5px;
+}
+
+.quick-links{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+}
+
+.quick-link-card{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#fdf8f8;
+    border:1px solid #f2e6e7;
+    border-radius:16px;
+    padding:20px;
+    transition:.25s;
+}
+
+.quick-link-card:hover{
+    background:#b76e79;
+}
+
+.quick-link-card:hover .quick-link-icon{
+    background:#fff;
+    color:#b76e79;
+}
+
+.quick-link-card:hover h4,
+.quick-link-card:hover p{
+    color:#fff;
+}
+
+.quick-link-icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    background:#fff;
+    color:#b76e79;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    flex-shrink:0;
+    transition:.25s;
+}
+
+.quick-link-card h4{
+    font-size:15px;
+    color:#222;
+    margin-bottom:2px;
+    transition:.25s;
+}
+
+.quick-link-card p{
+    font-size:12.5px;
+    color:#888;
+    transition:.25s;
+}
+
+@media(max-width:600px){
+
+    .profile-header{
+        text-align:center;
+        justify-content:center;
+    }
+
+    .profile-logout{
+        margin:10px auto 0;
+    }
+
+    .profile-stats{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <%- include("partials/navbar") %>
+
+    <section class="profile-page">
+
+        <div class="container">
+
+            <!-- ===========================
+                 Profile Header
+            =========================== -->
+
+            <div class="profile-header">
+
+                <div class="profile-avatar">
+                    <%= user.fullName.charAt(0).toUpperCase() %>
+                </div>
+
+                <div class="profile-info">
+                    <h1><%= user.fullName %></h1>
+                    <p><i class="fas fa-envelope"></i> <%= user.email %></p>
+                    <p class="member-since">
+                        Member since <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %>
+                    </p>
+                </div>
+
+                <a href="/logout" class="profile-logout">
+                    <i class="fas fa-right-from-bracket"></i> Logout
+                </a>
+
+            </div>
+
+            <!-- ===========================
+                 Stats
+            =========================== -->
+
+            <div class="profile-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon orders"><i class="fas fa-receipt"></i></div>
+                    <div>
+                        <h2><%= orderCount %></h2>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon wishlist"><i class="fas fa-heart"></i></div>
+                    <div>
+                        <h2><%= wishlistCount %></h2>
+                        <p>Wishlist Items</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                 Recent Orders
+            =========================== -->
+
+            <div class="profile-section">
+
+                <div class="profile-section-title">
+                    <h3>Recent Orders</h3>
+                    <a href="/orders" class="view-all-link">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <% if(recentOrders && recentOrders.length){ %>
+
+                    <% recentOrders.forEach(order => { %>
+
+                        <div class="order-row">
+
+                            <div>
+                                <div class="order-id">#<%= order._id.toString().slice(-8) %></div>
+                                <div class="order-date"><%= new Date(order.createdAt).toDateString() %></div>
+                            </div>
+
+                            <span class="order-badge"><%= order.orderStatus %></span>
+
+                            <span class="order-amount">Rs <%= order.totalAmount %></span>
+
+                        </div>
+
+                    <% }) %>
+
+                <% } else { %>
+
+                    <p class="profile-empty">You haven't placed any orders yet.</p>
+
+                <% } %>
+
+            </div>
+
+            <!-- ===========================
+                 Quick Links
+            =========================== -->
+
+            <div class="profile-section">
+
+                <div class="profile-section-title">
+                    <h3>Quick Links</h3>
+                </div>
+
+                <div class="quick-links">
+
+                    <a href="/orders" class="quick-link-card">
+                        <div class="quick-link-icon"><i class="fas fa-receipt"></i></div>
+                        <div>
+                            <h4>My Orders</h4>
+                            <p>Track & review orders</p>
+                        </div>
+                    </a>
+
+                    <a href="/wishlist" class="quick-link-card">
+                        <div class="quick-link-icon"><i class="fas fa-heart"></i></div>
+                        <div>
+                            <h4>Wishlist</h4>
+                            <p>Your saved items</p>
+                        </div>
+                    </a>
+
+                    <a href="/shop" class="quick-link-card">
+                        <div class="quick-link-icon"><i class="fas fa-bag-shopping"></i></div>
+                        <div>
+                            <h4>Continue Shopping</h4>
+                            <p>Browse the collection</p>
+                        </div>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <%- include("partials/footer") %>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<header class="header">
+
+    <div class="container">
+
+        <!-- Logo -->
+        <div class="logo">
+            <a href="/">LUXEBAGS</a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+
+            <ul class="nav-links">
+
+                <li><a href="/">Home</a></li>
+
+                <li class="mega-menu">
+
+                    <a href="/shop">Shop <i class="fas fa-chevron-down nav-caret"></i></a>
+
+                    <div class="mega-box">
+
+                        <div class="content">
+
+                            <div class="row">
+                                <h3>Women's Bags</h3>
+                                <ul>
+                                    <li><a href="/shop?category=Hand Bags">Hand Bags</a></li>
+                                    <li><a href="/shop?category=Tote Bags">Tote Bags</a></li>
+                                    <li><a href="/shop?category=Crossbody">Crossbody</a></li>
+                                    <li><a href="/shop?category=Shoulder Bags">Shoulder Bags</a></li>
+                                    <li><a href="/shop?category=Clutches">Clutches</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="row">
+                                <h3>Collections</h3>
+                                <ul>
+                                    <li><a href="/collections?collection=Luxury">Luxury</a></li>
+                                    <li><a href="/collections?collection=Premium">Premium</a></li>
+                                    <li><a href="/collections?collection=New Arrival">New Arrival</a></li>
+                                    <li><a href="/collections?collection=Best Seller">Best Seller</a></li>
+                                    <li><a href="/collections?collection=Office Bags">Office Bags</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="row banner">
+                                <img src="/images/banner.jpg" alt="Banner">
+                                <div class="banner-overlay">
+                                    <span>New Arrivals</span>
+                                    <a href="/collections?collection=New Arrival">Shop Now <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </li>
+
+                <li><a href="/collections">Collections</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+        <!-- Right Side -->
+        <div class="icons">
+
+            <!-- Search -->
+            <form action="/shop" method="GET" class="search-form">
+
+                <i class="fas fa-search search-icon"></i>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search bags..."
+                    value="<%= typeof search !== 'undefined' ? search : '' %>">
+
+                <button type="submit">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <!-- Wishlist -->
+            <a href="/wishlist" class="icon-btn">
+                <i class="far fa-heart"></i>
+            </a>
+
+            <!-- Cart -->
+            <a href="/cart" class="icon-btn cart-icon">
+
+                <i class="fas fa-shopping-bag"></i>
+
+                <% if(cartCount > 0){ %>
+
+                    <span class="cart-count">
+
+                        <%= cartCount %>
+
+                    </span>
+
+                <% } %>
+
+            </a>
+
+            <!-- Login / Profile -->
+            <a href="<%= locals.user ? '/profile' : '/login' %>" class="icon-btn">
+                <i class="far fa-user"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</header>

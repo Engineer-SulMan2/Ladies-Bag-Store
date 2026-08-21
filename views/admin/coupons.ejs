@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coupon Management | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:'Poppins',Arial,Helvetica,sans-serif;
+}
+
+.coupons-container{
+    width:94%;
+    max-width:1400px;
+    margin:110px auto 80px;
+}
+
+.coupons-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:30px;
+    padding-bottom:25px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.coupons-header h1{
+    color:#111;
+    font-size:30px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.coupons-header h1 i{
+    color:#d4af37;
+    font-size:24px;
+}
+
+.coupons-header p{
+    color:#888;
+    font-size:14px;
+    margin-top:4px;
+}
+
+.stats-link-btn{
+    background:linear-gradient(135deg,#111,#333);
+    color:#fff;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:30px;
+    font-weight:600;
+    font-size:14px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:.3s;
+    box-shadow:0 10px 22px rgba(0,0,0,.15);
+}
+
+.stats-link-btn:hover{
+    background:linear-gradient(135deg,#d4af37,#b89218);
+    color:#111;
+    transform:translateY(-3px);
+}
+
+.coupon-card{
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+    overflow:hidden;
+    margin-bottom:30px;
+}
+
+.coupon-card-header{
+    padding:22px 30px;
+    font-size:17px;
+    font-weight:700;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.coupon-card-header.create{
+    background:linear-gradient(135deg,#111,#333);
+}
+
+.coupon-card-header.list{
+    background:linear-gradient(135deg,#111,#333);
+}
+
+.coupon-card-body{
+    padding:30px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.form-row.two-cols{
+    grid-template-columns:2fr 1fr 1fr;
+}
+
+.form-group label{
+    display:block;
+    font-weight:600;
+    font-size:13.5px;
+    color:#333;
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:13px 16px;
+    border:1.5px solid #eee;
+    border-radius:12px;
+    font-size:14.5px;
+    outline:none;
+    background:#fbfafa;
+    font-family:inherit;
+    transition:.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:#d4af37;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(212,175,55,.15);
+}
+
+.create-coupon-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#2ecc71,#219150);
+    color:#fff;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+.create-coupon-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 24px rgba(46,204,113,.35);
+}
+
+.create-coupon-btn.full-width{
+    margin-top:22px;
+}
+
+.product-restrict-box{
+    margin-top:22px;
+    background:#fafafa;
+    border:1.5px dashed #eee;
+    border-radius:14px;
+    padding:20px;
+}
+
+.product-restrict-label{
+    display:block;
+    font-weight:600;
+    font-size:13.5px;
+    color:#333;
+    margin-bottom:14px;
+}
+
+.product-restrict-hint{
+    font-weight:400;
+    font-style:italic;
+    color:#999;
+    font-size:12.5px;
+}
+
+.product-checklist{
+    max-height:220px;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:6px;
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:10px;
+    padding:14px;
+}
+
+.product-check-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13.5px;
+    color:#444;
+    padding:6px 8px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.product-check-item:hover{
+    background:#fdf6e3;
+}
+
+.product-check-item input{
+    accent-color:#d4af37;
+    width:15px;
+    height:15px;
+    cursor:pointer;
+}
+
+.product-restrict-empty{
+    color:#999;
+    font-size:13.5px;
+}
+
+.coupons-empty{
+    background:#fdf6e3;
+    color:#8a6d1f;
+    padding:20px 25px;
+    border-radius:14px;
+    font-size:14.5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f8f8f8;
+    color:#555;
+    text-align:left;
+    padding:16px;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    border-bottom:2px solid #eee;
+}
+
+td{
+    padding:16px;
+    border-bottom:1px solid #f2f2f2;
+    font-size:14.5px;
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+tbody tr:hover{
+    background:#fdf9f2;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 15px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+}
+
+.badge.active{
+    background:linear-gradient(135deg,#27ae60,#1e8449);
+}
+
+.badge.inactive{
+    background:linear-gradient(135deg,#e74c3c,#c0392b);
+}
+
+.applies-badge{
+    display:inline-block;
+    padding:5px 13px;
+    border-radius:20px;
+    font-size:11.5px;
+    font-weight:700;
+}
+
+.applies-badge.all{
+    background:rgba(46,204,113,.1);
+    color:#219150;
+}
+
+.applies-badge.limited{
+    background:rgba(212,175,55,.12);
+    color:#a3841f;
+}
+
+.action-group{
+    display:flex;
+    gap:8px;
+}
+
+.icon-action{
+    width:36px;
+    height:36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+    font-size:13.5px;
+}
+
+.view-action{ background:#e8f1ff; color:#0d6efd; }
+.view-action:hover{ background:#0d6efd; color:#fff; transform:translateY(-3px); }
+
+.toggle-action{ background:#fff6e0; color:#d4820c; }
+.toggle-action:hover{ background:#d4820c; color:#fff; transform:translateY(-3px); }
+
+.delete-action{ background:#fdeaec; color:#dc3545; }
+.delete-action:hover{ background:#dc3545; color:#fff; transform:translateY(-3px); }
+
+.back-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:10px;
+    color:#666;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    transition:.25s;
+}
+
+.back-link:hover{
+    color:#d4af37;
+}
+
+@media(max-width:900px){
+
+    .form-row,
+    .form-row.two-cols{
+        grid-template-columns:1fr;
+    }
+
+    .coupons-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    table{
+        min-width:700px;
+    }
+
+    .coupon-card-body{
+        overflow-x:auto;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="coupons-container">
+
+    <div class="coupons-header">
+
+        <div>
+            <h1><i class="fa-solid fa-ticket"></i> Coupon Management</h1>
+            <p>Create and manage discount coupons for your store</p>
+        </div>
+
+        <a href="/admin/coupons/stats" class="stats-link-btn">
+            <i class="fa-solid fa-chart-column"></i>
+            Coupon Statistics
+        </a>
+
+    </div>
+
+    <div class="coupon-card">
+
+        <div class="coupon-card-header create">
+            <i class="fa-solid fa-plus"></i>
+            Create New Coupon
+        </div>
+
+        <div class="coupon-card-body">
+
+            <form action="/admin/coupons/create" method="POST">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Coupon Code</label>
+                        <input type="text" name="code" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Type</label>
+                        <select name="discountType" required>
+                            <option value="percentage">Percentage</option>
+                            <option value="fixed">Fixed Amount</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Value</label>
+                        <input type="number" name="discountValue" required>
+                    </div>
+
+                </div>
+
+                <div class="form-row two-cols">
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" name="description">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Minimum Order Amount</label>
+                        <input type="number" name="minimumOrderAmount" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Maximum Discount</label>
+                        <input type="number" name="maximumDiscount" value="0">
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Usage Limit</label>
+                        <input type="number" name="usageLimit" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="date" name="expiryDate" required>
+                    </div>
+
+                </div>
+
+                <div class="product-restrict-box">
+
+                    <label class="product-restrict-label">
+                        Applies To
+                        <span class="product-restrict-hint">(leave all unchecked to apply to every product)</span>
+                    </label>
+
+                    <div class="product-checklist">
+
+                        <% if(products && products.length){ %>
+
+                            <% products.forEach(p => { %>
+
+                                <label class="product-check-item">
+                                    <input type="checkbox" name="applicableProducts" value="<%= p._id %>">
+                                    <span><%= p.name %></span>
+                                </label>
+
+                            <% }) %>
+
+                        <% } else { %>
+
+                            <p class="product-restrict-empty">No products found.</p>
+
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="create-coupon-btn full-width">
+                    <i class="fa-solid fa-plus"></i>
+                    Create Coupon
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="coupon-card">
+
+        <div class="coupon-card-header list">
+            <i class="fa-solid fa-list"></i>
+            All Coupons
+        </div>
+
+        <div class="coupon-card-body">
+
+            <% if(coupons.length===0){ %>
+
+                <div class="coupons-empty">
+                    No coupons available.
+                </div>
+
+            <% }else{ %>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Code</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                        <th>Applies To</th>
+                        <th>Status</th>
+                        <th>Expiry</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <% coupons.forEach(coupon => { %>
+
+                        <tr>
+
+                            <td><strong><%= coupon.code %></strong></td>
+
+                            <td>
+                                <%= coupon.discountType === "percentage" ? "Percentage" : "Fixed" %>
+                            </td>
+
+                            <td>
+                                <% if(coupon.discountType==="percentage"){ %>
+                                    <%= coupon.discountValue %>%
+                                <% }else{ %>
+                                    Rs. <%= coupon.discountValue %>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <% if(coupon.applicableProducts && coupon.applicableProducts.length > 0){ %>
+                                    <span class="applies-badge limited"><%= coupon.applicableProducts.length %> Product<%= coupon.applicableProducts.length !== 1 ? 's' : '' %></span>
+                                <% }else{ %>
+                                    <span class="applies-badge all">All Products</span>
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <% if(coupon.isActive){ %>
+                                    <span class="badge active">Active</span>
+                                <% }else{ %>
+                                    <span class="badge inactive">Inactive</span>
+                                <% } %>
+                            </td>
+
+                            <td><%= coupon.expiryDate.toLocaleDateString() %></td>
+
+                            <td>
+
+                                <div class="action-group">
+
+                                    <a href="/admin/coupons/<%= coupon._id %>" class="icon-action view-action" title="View">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+
+                                    <a href="/admin/coupons/toggle/<%= coupon._id %>" class="icon-action toggle-action" title="Toggle Status">
+                                        <i class="fa-solid fa-repeat"></i>
+                                    </a>
+
+                                    <a href="/admin/coupons/delete/<%= coupon._id %>" class="icon-action delete-action" title="Delete" onclick="return confirm('Delete this coupon?')">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+    <a href="/admin" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Dashboard
+    </a>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+
+</html>

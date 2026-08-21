@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <%- include("partials/navbar") %>
+
+    <section class="login-section">
+
+        <div class="login-wrapper">
+
+            <!-- ===========================
+                 Left Branding Panel
+            =========================== -->
+
+            <div class="login-side">
+
+                <div class="login-side-content">
+
+                    <span class="login-side-logo">
+                        <i class="fa-solid fa-gem"></i> LUXEBAGS
+                    </span>
+
+                    <h2>Luxury Is A Habit,<br>Not An Act.</h2>
+
+                    <p>Sign in to access your orders, wishlist, and exclusive member offers.</p>
+
+                    <ul class="login-perks">
+
+                        <li>
+                            <span class="perk-icon"><i class="fas fa-truck-fast"></i></span>
+                            Track your orders in real time
+                        </li>
+
+                        <li>
+                            <span class="perk-icon"><i class="fas fa-heart"></i></span>
+                            Save your favorite bags to Wishlist
+                        </li>
+
+                        <li>
+                            <span class="perk-icon"><i class="fas fa-bolt"></i></span>
+                            Faster checkout on future orders
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                 Right Form Panel
+            =========================== -->
+
+            <div class="login-box">
+
+                <!-- Compact banner shown only on mobile, replaces the hidden side panel -->
+                <div class="mobile-brand-banner">
+                    <i class="fa-solid fa-gem"></i> LUXEBAGS
+                </div>
+
+                <div class="login-icon">
+                    <span class="login-icon-ring"></span>
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </div>
+
+                <h1>Welcome Back</h1>
+
+                <p class="login-text">
+                    Login to continue shopping at <strong>LuxeBags</strong>
+                </p>
+
+                <form action="/login" method="POST">
+
+                    <div class="input-field">
+                        <i class="fas fa-envelope"></i>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email Address"
+                            required>
+                    </div>
+
+                    <div class="input-field login-password-field">
+                        <i class="fas fa-lock"></i>
+                        <input
+                            type="password"
+                            name="password"
+                            id="loginPassword"
+                            placeholder="Password"
+                            required>
+                        <span onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </span>
+                    </div>
+
+                    <button type="submit" class="login-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="login-links">
+
+                    <p>
+                        <a href="/forgot-password">Forgot Password?</a>
+                    </p>
+
+                    <p>
+                        Don't have an account?
+                        <a href="/register">Create Account</a>
+                    </p>
+
+                </div>
+
+                <p class="secure-note">
+                    <i class="fas fa-shield-halved"></i> Your information is safe & encrypted
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <%- include("partials/footer") %>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <% if(locals.success && success.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: "success",
+            title: "Success!",
+            text: "<%= success[0] %>",
+            confirmButtonColor: "#d4af37"
+        });
+    </script>
+    <% } %>
+
+    <% if(locals.error && error.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: "warning",
+            title: "Oops!",
+            text: "<%= error[0] %>",
+            confirmButtonColor: "#d4af37"
+        });
+    </script>
+    <% } %>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+
+        function togglePassword() {
+
+            const input = document.getElementById("loginPassword");
+            const icon = document.getElementById("toggleIcon");
+
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye");
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %> | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <%- include("partials/navbar") %>
+
+    <section class="shop-header">
+
+        <div class="container">
+
+            <span class="shop-kicker">— SHOP THE COLLECTION —</span>
+
+            <h1 class="section-title">
+                <% if(category){ %>
+                    <%= category %>
+                <% } else { %>
+                    Our Shop
+                <% } %>
+            </h1>
+
+            <% if(search){ %>
+
+                <p class="shop-search-note">
+                    Search Results for: <strong>"<%= search %>"</strong>
+                </p>
+
+            <% } %>
+
+            <div class="shop-filters">
+
+                <a href="/shop" class="<%= !category ? 'active' : '' %>">All</a>
+                <a href="/shop?category=Hand Bags" class="<%= category === 'Hand Bags' ? 'active' : '' %>">Hand Bags</a>
+                <a href="/shop?category=Tote Bags" class="<%= category === 'Tote Bags' ? 'active' : '' %>">Tote Bags</a>
+                <a href="/shop?category=Crossbody" class="<%= category === 'Crossbody' ? 'active' : '' %>">Crossbody</a>
+                <a href="/shop?category=Shoulder Bags" class="<%= category === 'Shoulder Bags' ? 'active' : '' %>">Shoulder Bags</a>
+                <a href="/shop?category=Clutches" class="<%= category === 'Clutches' ? 'active' : '' %>">Clutches</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="container shop-body">
+
+        <div class="shop-toolbar">
+
+            <span class="shop-count">
+                <%= products ? products.length : 0 %> Product<%= (products && products.length !== 1) ? 's' : '' %> Found
+            </span>
+
+            <form class="shop-sort" method="GET" action="/shop">
+
+                <% if(category){ %><input type="hidden" name="category" value="<%= category %>"><% } %>
+                <% if(search){ %><input type="hidden" name="search" value="<%= search %>"><% } %>
+
+                <label for="sort">Sort By</label>
+
+                <select name="sort" id="sort" onchange="this.form.submit()">
+                    <option value="newest" <%= locals.sort==='newest'||!locals.sort ? 'selected' : '' %>>Newest</option>
+                    <option value="price-asc" <%= locals.sort==='price-asc' ? 'selected' : '' %>>Price: Low to High</option>
+                    <option value="price-desc" <%= locals.sort==='price-desc' ? 'selected' : '' %>>Price: High to Low</option>
+                    <option value="name-asc" <%= locals.sort==='name-asc' ? 'selected' : '' %>>Name: A to Z</option>
+                </select>
+
+            </form>
+
+        </div>
+
+        <div class="product-grid">
+
+            <% if(products && products.length){ %>
+
+                <% products.forEach(product => { %>
+
+                    <%- include("partials/productCard",{ product }) %>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div class="shop-empty">
+
+                    <i class="fas fa-search"></i>
+
+                    <h2>No Products Found</h2>
+
+                    <p>Try searching with another product name, brand or category.</p>
+
+                    <a href="/shop" class="btn">
+                        View All Products
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+    <%- include("partials/footer") %>
+
+    <script src="/js/main.js"></script>
+
+</body>
+
+</html>

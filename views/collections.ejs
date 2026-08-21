@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+
+    <%- include("partials/navbar") %>
+
+    <section class="collections-header">
+
+        <span class="collections-kicker">— CURATED FOR YOU —</span>
+
+        <h1><%= selectedCollection ? selectedCollection : "Our Collections" %></h1>
+
+        <p>Explore our premium handbag collections, curated for every style and occasion.</p>
+
+        <div class="collections-filters">
+
+            <a href="/collections" class="<%= !selectedCollection ? 'active' : '' %>">All</a>
+
+            <a href="/collections?collection=Luxury" class="<%= selectedCollection === 'Luxury' ? 'active' : '' %>">Luxury</a>
+
+            <a href="/collections?collection=Premium" class="<%= selectedCollection === 'Premium' ? 'active' : '' %>">Premium</a>
+
+            <a href="/collections?collection=New Arrival" class="<%= selectedCollection === 'New Arrival' ? 'active' : '' %>">New Arrival</a>
+
+            <a href="/collections?collection=Best Seller" class="<%= selectedCollection === 'Best Seller' ? 'active' : '' %>">Best Seller</a>
+
+            <a href="/collections?collection=Office Bags" class="<%= selectedCollection === 'Office Bags' ? 'active' : '' %>">Office Bags</a>
+
+        </div>
+
+    </section>
+
+    <section class="collection-grid">
+
+     <% if(products && products.length){ %>
+
+    <% products.forEach(product => { %>
+
+        <div class="collection-card">
+
+            <div class="collection-image">
+
+                <img
+                    src="<%= product.image %>"
+                    alt="<%= product.name %>">
+
+                <a href="/products/<%= product._id %>" class="collection-overlay-link">
+                    <span>View Details</span>
+                </a>
+
+            </div>
+
+            <p class="collection-category">
+                <%= product.category %>
+            </p>
+
+            <h3><%= product.name %></h3>
+
+            <h4>
+                Rs <%= product.price.toLocaleString() %>
+            </h4>
+
+            <div class="collection-buttons">
+
+                <a href="/products/<%= product._id %>" class="btn">View Details</a>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+<% } else { %>
+
+    <div class="collections-empty">
+
+        <i class="fas fa-bag-shopping"></i>
+
+        <h2>No Products Found</h2>
+
+        <p>This collection doesn't have any products yet. Check back soon.</p>
+
+        <a href="/collections" class="btn">View All Collections</a>
+
+    </div>
+
+<% } %>
+
+    </section>
+
+    <%- include("partials/footer") %>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/main.js"></script>
+
+</body>
+
+
+</html>

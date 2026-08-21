@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUXEBAGS | Luxury Ladies Bags</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/popup.css">
+    <link rel="stylesheet" href="/css/home-premium.css">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <%- include("partials/navbar") %>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+          
+
+            <h1 class="typing-heading">
+                <span id="typedText"></span>
+            </h1>
+
+            <p class="typing-para">
+                <span id="typedPara"></span>
+            </p>
+
+            <div class="hero-btns">
+
+                <a href="/shop" class="btn">
+
+                    Shop Now
+
+                </a>
+
+                <a href="/collections" class="btn-outline">
+
+                    Explore Collection
+
+                </a>
+
+            </div>
+
+            <div class="hero-trust">
+
+                <span class="stars">★★★★★</span>
+
+                <p><strong>2,000+</strong> happy customers trust LuxeBags</p>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="/images/hero-bag1.jpg" alt="Hero Bag">
+
+        </div>
+
+    </section>
+
+    <!-- ================= SHOP CATEGORY ================= -->
+
+    <section class="categories">
+
+        <h2>Shop By Category</h2>
+
+        <div class="category-grid">
+
+            <a href="/shop?category=Hand Bags" class="category-card">
+
+                <img src="/images/handbag.jpg">
+
+                <div class="category-overlay">
+                    <h3>Hand Bags</h3>
+                    <span>Shop Now <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+            </a>
+
+            <a href="/shop?category=Tote Bags" class="category-card">
+
+                <img src="/images/tote.jpg">
+
+                <div class="category-overlay">
+                    <h3>Tote Bags</h3>
+                    <span>Shop Now <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+            </a>
+
+            <a href="/shop?category=Crossbody" class="category-card">
+
+                <img src="/images/crossbody.jpg">
+
+                <div class="category-overlay">
+                    <h3>Crossbody Bags</h3>
+                    <span>Shop Now <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+            </a>
+
+            <a href="/shop?category=Shoulder Bags" class="category-card">
+
+                <img src="/images/shoulder1.jpg">
+
+                <div class="category-overlay">
+                    <h3>Shoulder Bags</h3>
+                    <span>Shop Now <i class="fas fa-arrow-right"></i></span>
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section class="best-sellers">
+
+        <h2>Best Selling Bags</h2>
+
+        <div class="product-grid">
+
+            <% if(products && products.length){ %>
+
+                <% products.forEach(product=>{ %>
+
+                    <%- include("partials/productCard",{product}) %>
+
+                <% }) %>
+
+            <% }else{ %>
+
+                <h3 style="text-align:center">
+
+                    No Products Available
+
+                </h3>
+
+            <% } %>
+
+        </div>
+
+    </section>
+
+    <!-- ================= OFFER ================= -->
+
+    <% if(featuredCoupon){ %>
+
+    <section class="offer">
+
+        <div class="offer-inner">
+
+            <div class="offer-text">
+
+                <span class="offer-tag">
+                    <i class="fas fa-fire"></i> Summer Sale
+                </span>
+
+                <h1>Up To <%= featuredCoupon.discountValue %>% Off</h1>
+
+                <p class="offer-subtext">
+                    <% if(featuredCoupon.description){ %>
+                        <%= featuredCoupon.description %> &mdash;
+                    <% } %>
+                    Use code <strong><%= featuredCoupon.code %></strong> at checkout.
+                </p>
+
+                <div class="offer-countdown" id="offerCountdown" data-expiry="<%= featuredCoupon.expiryDate.toISOString() %>">
+
+                    <div class="countdown-box">
+                        <span id="cdDays">00</span>
+                        <small>Days</small>
+                    </div>
+
+                    <div class="countdown-box">
+                        <span id="cdHours">00</span>
+                        <small>Hours</small>
+                    </div>
+
+                    <div class="countdown-box">
+                        <span id="cdMinutes">00</span>
+                        <small>Mins</small>
+                    </div>
+
+                    <div class="countdown-box">
+                        <span id="cdSeconds">00</span>
+                        <small>Secs</small>
+                    </div>
+
+                </div>
+
+                <a href="/shop" class="btn offer-btn">
+                    Shop Deals <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="offer-badge">
+
+                <div class="offer-badge-circle">
+                    <span class="offer-badge-percent"><%= featuredCoupon.discountValue %>%</span>
+                    <span class="offer-badge-label">OFF</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <% } %>
+
+    <!-- ================= WHY US ================= -->
+
+    <section class="why-us">
+
+        <h2>Why Choose LuxeBags?</h2>
+
+        <div class="why-grid">
+
+            <div>
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <h3>Premium Leather</h3>
+
+                <p>Made with imported premium leather.</p>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-gem"></i>
+
+                <h3>Elegant Design</h3>
+
+                <p>Luxury fashion inspired by international brands.</p>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-tags"></i>
+
+                <h3>Affordable Price</h3>
+
+                <p>Luxury quality at affordable prices.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= REVIEW ================= -->
+
+    <section class="testimonial">
+
+        <h2>Customer Reviews</h2>
+
+        <div class="review">
+
+            <div class="quote-icon">
+                <i class="fas fa-quote-right"></i>
+            </div>
+
+            <span class="stars">★★★★★</span>
+
+            <p>
+
+                Amazing quality and fast delivery.
+
+                Highly recommended.
+
+            </p>
+
+            <div class="reviewer">
+
+                <div class="avatar">SA</div>
+
+                <h4>Sarah Ahmed</h4>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= NEWSLETTER ================= -->
+
+    <section class="newsletter">
+
+        <div class="newsletter-card">
+
+            <div class="newsletter-icon">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+
+            <h2>
+
+                Subscribe Our Newsletter
+
+            </h2>
+
+            <p>
+
+                Receive updates about new arrivals and offers.
+
+            </p>
+
+            <form action="/newsletter/subscribe" method="POST">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Email"
+                    required>
+
+                <button type="submit">
+
+                    Subscribe
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <%- include("partials/footer") %>
+
+    <!-- ================= LOADER ================= -->
+
+    <div class="loader" id="loader"></div>
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button id="topBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ================= FLASH MESSAGES ================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <% if(locals.success && success.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: "success",
+            title: "Subscribed!",
+            text: "<%= success[0] %>",
+            confirmButtonColor: "#b76e79"
+        });
+    </script>
+    <% } %>
+
+    <% if(locals.error && error.length > 0){ %>
+    <script>
+        Swal.fire({
+            icon: "warning",
+            title: "Oops!",
+            text: "<%= error[0] %>",
+            confirmButtonColor: "#b76e79"
+        });
+    </script>
+    <% } %>
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/main.js"></script>
+
+    <script>
+    window.addEventListener("load", () => {
+
+        const loader = document.getElementById("loader");
+
+        if (loader) {
+
+            loader.style.display = "none";
+
+        }
+
+    });
+    </script>
+
+    <!-- ================= HERO TYPING EFFECT ================= -->
+
+    <script>
+
+        const typedEl = document.getElementById("typedText");
+        const typedParaEl = document.getElementById("typedPara");
+
+        // A single cursor element that moves to wherever text is
+        // currently being typed, and is removed once typing ends.
+        const cursorEl = document.createElement("span");
+        cursorEl.className = "typing-cursor";
+        cursorEl.textContent = "|";
+
+        const headingLines = [
+            "Luxury Ladies Bags",
+            "Designed For Every Style"
+        ];
+
+        const paraText =
+            "Discover premium handbags crafted with luxury, elegance and timeless fashion.";
+
+        let lineIndex = 0;
+        let charIndex = 0;
+        let paraCharIndex = 0;
+
+        function typeHeading() {
+
+            if (!typedEl) return;
+
+            typedEl.appendChild(cursorEl);
+
+            const currentLine = headingLines[lineIndex];
+
+            if (charIndex < currentLine.length) {
+
+                cursorEl.insertAdjacentText("beforebegin", currentLine.charAt(charIndex));
+                charIndex++;
+
+                setTimeout(typeHeading, 55);
+
+            } else if (lineIndex < headingLines.length - 1) {
+
+                typedEl.insertBefore(document.createElement("br"), cursorEl);
+                lineIndex++;
+                charIndex = 0;
+
+                setTimeout(typeHeading, 250);
+
+            } else {
+
+                setTimeout(typePara, 400);
+
+            }
+
+        }
+
+        function typePara() {
+
+            if (!typedParaEl) return;
+
+            typedParaEl.appendChild(cursorEl);
+
+            if (paraCharIndex < paraText.length) {
+
+                cursorEl.insertAdjacentText("beforebegin", paraText.charAt(paraCharIndex));
+                paraCharIndex++;
+
+                setTimeout(typePara, 30);
+
+            } else {
+
+                // Typing finished — cursor disappears with the text.
+                setTimeout(() => {
+                    cursorEl.remove();
+                }, 500);
+
+            }
+
+        }
+
+        typeHeading();
+
+    </script>
+
+    <!-- ================= OFFER COUNTDOWN ================= -->
+
+    <script>
+
+        // Counts down to the featured coupon's real expiry date
+        // (read from the data-expiry attribute rendered by the server).
+        function getOfferDeadline() {
+
+            const countdownEl = document.getElementById("offerCountdown");
+
+            if (!countdownEl) return null;
+
+            const expiry = countdownEl.getAttribute("data-expiry");
+
+            if (!expiry) return null;
+
+            return new Date(expiry);
+
+        }
+
+        const offerDeadline = getOfferDeadline();
+
+        function updateCountdown() {
+
+            const daysEl = document.getElementById("cdDays");
+
+            if (!daysEl || !offerDeadline) return;
+
+            const now = new Date().getTime();
+            const distance = offerDeadline.getTime() - now;
+
+            if (distance <= 0) {
+
+                document.getElementById("cdDays").textContent = "00";
+                document.getElementById("cdHours").textContent = "00";
+                document.getElementById("cdMinutes").textContent = "00";
+                document.getElementById("cdSeconds").textContent = "00";
+
+                clearInterval(countdownInterval);
+
+                return;
+
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+            document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, "0");
+
+        }
+
+        let countdownInterval;
+
+        if (offerDeadline) {
+
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

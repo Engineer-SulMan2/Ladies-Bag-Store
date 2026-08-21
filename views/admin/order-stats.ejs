@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Order Statistics | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f6fa;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.container{
+
+    width:95%;
+    max-width:1400px;
+
+    margin:120px auto;
+
+}
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    margin-bottom:40px;
+
+}
+
+.header h1{
+
+    color:#b76e79;
+
+    font-size:34px;
+
+}
+
+.back-btn{
+
+    background:#3498db;
+
+    color:#fff;
+
+    text-decoration:none;
+
+    padding:12px 22px;
+
+    border-radius:8px;
+
+}
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:#fff;
+
+    border-radius:15px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.card h2{
+
+    color:#555;
+
+    font-size:20px;
+
+    margin-bottom:20px;
+
+}
+
+.number{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    color:#b76e79;
+
+}
+
+.revenue{
+
+    color:#27ae60;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="container">
+
+<div class="header">
+
+<h1>Orders Dashboard</h1>
+
+<a
+href="/admin/orders"
+class="back-btn">
+
+← Back to Orders
+
+</a>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>Total Orders</h2>
+
+<div class="number">
+
+<%= totalOrders %>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Pending Orders</h2>
+
+<div class="number">
+
+<%= pendingOrders %>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Delivered Orders</h2>
+
+<div class="number">
+
+<%= deliveredOrders %>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Cancelled Orders</h2>
+
+<div class="number">
+
+<%= cancelledOrders %>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Total Revenue</h2>
+
+<div class="number revenue">
+
+Rs <%= revenue.toLocaleString() %>
+
+</div>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div
+style="
+background:#fff;
+padding:35px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+">
+
+<h2
+style="
+margin-bottom:20px;
+color:#b76e79;
+">
+
+Dashboard Summary
+
+</h2>
+
+<p
+style="
+margin-bottom:15px;
+font-size:17px;
+">
+
+<strong>Total Orders:</strong>
+
+<%= totalOrders %>
+
+</p>
+
+<p
+style="
+margin-bottom:15px;
+font-size:17px;
+">
+
+<strong>Pending Orders:</strong>
+
+<%= pendingOrders %>
+
+</p>
+
+<p
+style="
+margin-bottom:15px;
+font-size:17px;
+">
+
+<strong>Delivered Orders:</strong>
+
+<%= deliveredOrders %>
+
+</p>
+
+<p
+style="
+margin-bottom:15px;
+font-size:17px;
+">
+
+<strong>Cancelled Orders:</strong>
+
+<%= cancelledOrders %>
+
+</p>
+
+<p
+style="
+margin-bottom:15px;
+font-size:17px;
+">
+
+<strong>Total Revenue:</strong>
+
+<span
+style="
+color:#27ae60;
+font-weight:bold;
+">
+
+Rs <%= revenue.toLocaleString() %>
+
+</span>
+
+</p>
+
+<hr style="margin:25px 0;">
+
+<p
+style="
+color:#666;
+line-height:1.8;
+">
+
+This dashboard provides a quick overview of your store's order performance.
+Use the Orders Management page to update order status, verify payments,
+manage shipping details, and monitor customer purchases.
+
+</p>
+
+</div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+
+</html>

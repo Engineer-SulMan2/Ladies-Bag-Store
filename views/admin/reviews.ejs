@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Review Management | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5f5f5;
+    font-family:'Poppins',Arial,Helvetica,sans-serif;
+}
+
+.reviews-container{
+    width:94%;
+    max-width:1500px;
+    margin:110px auto 80px;
+}
+
+.reviews-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:12px;
+    padding-bottom:25px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.reviews-header h1{
+    color:#111;
+    font-size:30px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.reviews-header h1 i{
+    color:#b76e79;
+    font-size:24px;
+}
+
+.reviews-header p{
+    color:#888;
+    font-size:14px;
+    margin-top:4px;
+}
+
+.reviews-count{
+    background:#fff;
+    border:1px solid #eee;
+    padding:10px 20px;
+    border-radius:30px;
+    font-size:13.5px;
+    color:#555;
+    font-weight:600;
+}
+
+.table-wrapper{
+    overflow-x:auto;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,.06);
+    margin-top:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:linear-gradient(135deg,#b76e79,#8e5862);
+    color:#fff;
+    padding:18px;
+    white-space:nowrap;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    font-weight:600;
+    text-align:left;
+}
+
+td{
+    padding:16px 18px;
+    border-bottom:1px solid #f2f2f2;
+    font-size:14px;
+    vertical-align:middle;
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+tbody tr{
+    transition:.2s;
+}
+
+tbody tr:hover{
+    background:#fdf8f8;
+}
+
+.review-index{
+    color:#999;
+    font-weight:600;
+}
+
+.review-text{
+    max-width:280px;
+    color:#555;
+    line-height:1.6;
+}
+
+.stars{
+    color:#d4af37;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 16px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+}
+
+.badge.approved{
+    background:linear-gradient(135deg,#27ae60,#1e8449);
+}
+
+.badge.pending{
+    background:linear-gradient(135deg,#f39c12,#d4820c);
+}
+
+.review-date{
+    color:#888;
+    white-space:nowrap;
+    font-size:13px;
+}
+
+.action-group{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    padding:9px 16px;
+    border:none;
+    border-radius:20px;
+    font-size:12.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+    color:#fff;
+}
+
+.approve-btn{
+    background:linear-gradient(135deg,#27ae60,#1e8449);
+}
+
+.approve-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(39,174,96,.35);
+}
+
+.reject-btn{
+    background:linear-gradient(135deg,#f39c12,#d4820c);
+}
+
+.reject-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(243,156,18,.35);
+}
+
+.delete-review-btn{
+    background:linear-gradient(135deg,#e74c3c,#c0392b);
+}
+
+.delete-review-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(231,76,60,.35);
+}
+
+.reviews-empty{
+    text-align:center;
+    padding:70px 20px;
+}
+
+.reviews-empty i{
+    font-size:50px;
+    color:#b76e79;
+    margin-bottom:15px;
+    display:block;
+}
+
+.reviews-empty span{
+    font-size:17px;
+    color:#666;
+    font-weight:600;
+}
+
+@media(max-width:768px){
+
+    .reviews-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .review-text{
+        max-width:180px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<div class="reviews-container">
+
+    <div class="reviews-header">
+
+        <div>
+
+            <h1><i class="fas fa-star"></i> Review Management</h1>
+
+            <p>Approve, reject or remove customer reviews</p>
+
+        </div>
+
+        <div class="reviews-count">
+            <%= reviews.length %> Review<%= reviews.length !== 1 ? 's' : '' %>
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>Customer</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% if(reviews.length > 0){ %>
+
+                    <% reviews.forEach(function(review,index){ %>
+
+                        <tr>
+
+                            <td class="review-index"><%= index + 1 %></td>
+
+                            <td>
+
+                                <% if(review.product){ %>
+                                    <strong><%= review.product.name %></strong>
+                                <% }else{ %>
+                                    Product Deleted
+                                <% } %>
+
+                            </td>
+
+                            <td><%= review.customerName %></td>
+
+                            <td>
+
+                                <span class="stars">
+                                    <%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %>
+                                </span>
+
+                            </td>
+
+                            <td class="review-text"><%= review.review %></td>
+
+                            <td>
+
+                                <% if(review.isApproved){ %>
+                                    <span class="badge approved">Approved</span>
+                                <% }else{ %>
+                                    <span class="badge pending">Pending</span>
+                                <% } %>
+
+                            </td>
+
+                            <td class="review-date">
+                                <%= new Date(review.createdAt).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+
+                                <div class="action-group">
+
+                                    <% if(review.isApproved){ %>
+
+                                        <form action="/admin/review/reject/<%= review._id %>" method="POST">
+                                            <button type="submit" class="action-btn reject-btn">Reject</button>
+                                        </form>
+
+                                    <% }else{ %>
+
+                                        <form action="/admin/review/approve/<%= review._id %>" method="POST">
+                                            <button type="submit" class="action-btn approve-btn">Approve</button>
+                                        </form>
+
+                                    <% } %>
+
+                                    <form
+                                        action="/admin/review/delete/<%= review._id %>"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this review?')">
+
+                                        <button type="submit" class="action-btn delete-review-btn">Delete</button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                <% }else{ %>
+
+                    <tr>
+
+                        <td colspan="8" class="reviews-empty">
+
+                            <i class="fas fa-star-half-stroke"></i>
+                            <span>No reviews found.</span>
+
+                        </td>
+
+                    </tr>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>
+
+</body>
+
+</html>

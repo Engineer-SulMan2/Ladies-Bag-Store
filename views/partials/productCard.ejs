@@ -1,0 +1,120 @@
+<div class="product-card">
+
+    <!-- Sale Badge -->
+    <% if(product.onSale && product.discountPercent > 0){ %>
+        <span class="sale-badge"><%= product.discountPercent %>% OFF</span>
+    <% } %>
+
+    <!-- Wishlist -->
+    <a href="/wishlist/add/<%= product._id %>" class="wish-btn" title="Add to Wishlist">
+        <i class="fas fa-heart"></i>
+    </a>
+
+    <!-- Product Image -->
+    <a href="/products/<%= product._id %>" class="product-image">
+
+        <img src="<%= product.image %>" alt="<%= product.name %>">
+
+    </a>
+
+    <div class="product-info">
+
+        <!-- Product Name -->
+        <h3>
+
+            <a href="/products/<%= product._id %>">
+
+                <%= product.name %>
+
+            </a>
+
+        </h3>
+
+        <!-- Brand -->
+        <p class="brand">
+
+            <%= product.brand %>
+
+        </p>
+
+        <!-- Short Description -->
+        <p class="short-description">
+
+            <%= product.shortDescription %>
+
+        </p>
+
+        <!-- Price -->
+        <h2>
+
+            <% if(product.onSale && product.discountPercent > 0){ %>
+
+                <span class="old-price">Rs. <%= product.price %></span>
+                <span class="sale-price">Rs. <%= product.salePrice %></span>
+
+            <% } else { %>
+
+                Rs. <%= product.price %>
+
+            <% } %>
+
+        </h2>
+
+        <!-- Rating -->
+        <div class="rating">
+
+            ★★★★★
+
+        </div>
+
+        <!-- Stock -->
+        <div class="stock-indicator">
+
+            <% if(product.stock <= 0){ %>
+
+                <span class="stock-badge out"><i class="fas fa-circle-xmark"></i> Out Of Stock</span>
+
+            <% } else if(product.stock <= 5){ %>
+
+                <span class="stock-badge low"><i class="fas fa-triangle-exclamation"></i> Only <%= product.stock %> left</span>
+
+            <% } else { %>
+
+                <span class="stock-badge in"><i class="fas fa-circle-check"></i> In Stock</span>
+
+            <% } %>
+
+        </div>
+
+        <!-- Buttons -->
+       <div class="buttons">
+
+    <a href="/products/<%= product._id %>" class="btn">
+
+        <i class="fas fa-eye"></i> View Details
+
+    </a>
+
+    <% if(product.stock > 0){ %>
+
+        <a href="/cart/add/<%= product._id %>" class="cart-btn">
+
+            <i class="fas fa-bag-shopping"></i> Add To Cart
+
+        </a>
+
+    <% } else { %>
+
+        <span class="cart-btn cart-btn-disabled">
+
+            <i class="fas fa-ban"></i> Sold Out
+
+        </span>
+
+    <% } %>
+
+</div>
+
+    </div>
+
+</div>

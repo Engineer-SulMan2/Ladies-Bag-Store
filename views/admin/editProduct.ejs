@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Product | LuxeBags</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/navbar.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<section class="admin-form-section">
+
+<div class="admin-form-card">
+
+<div class="form-header">
+
+<div class="form-icon">
+    <i class="fa-solid fa-pen-to-square"></i>
+</div>
+
+<h1>Edit Product</h1>
+
+<p>Update your product information below.</p>
+
+</div>
+
+<form
+action="/admin/edit-product/<%= product._id %>"
+method="POST"
+enctype="multipart/form-data">
+
+<div class="form-section-label">Basic Information</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Product Name</label>
+
+<input
+type="text"
+name="name"
+value="<%= product.name %>"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Brand</label>
+
+<input
+type="text"
+name="brand"
+value="<%= product.brand %>"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Category</label>
+
+<input
+type="text"
+name="category"
+value="<%= product.category %>"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Collection</label>
+
+<select name="collection">
+<option value="" <%= !product.collection ? "selected" : "" %>>-- No Collection --</option>
+<option value="Luxury" <%= product.collection === "Luxury" ? "selected" : "" %>>Luxury</option>
+<option value="Premium" <%= product.collection === "Premium" ? "selected" : "" %>>Premium</option>
+<option value="New Arrival" <%= product.collection === "New Arrival" ? "selected" : "" %>>New Arrival</option>
+<option value="Best Seller" <%= product.collection === "Best Seller" ? "selected" : "" %>>Best Seller</option>
+<option value="Office Bags" <%= product.collection === "Office Bags" ? "selected" : "" %>>Office Bags</option>
+</select>
+
+</div>
+
+</div>
+
+<div class="form-section-label">Pricing & Inventory</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Price (Rs)</label>
+
+<input
+type="number"
+name="price"
+value="<%= product.price %>"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Stock Quantity</label>
+
+<input
+type="number"
+name="stock"
+value="<%= product.stock %>"
+required>
+
+</div>
+
+</div>
+
+<div class="sale-toggle-row">
+
+    <label class="sale-checkbox">
+        <input type="checkbox" name="onSale" id="onSaleCheckbox" <%= product.onSale ? "checked" : "" %>>
+        Put this product on sale
+    </label>
+
+    <% if(product.onSale){ %>
+        <div class="form-group discount-field" id="discountField">
+    <% } else { %>
+        <div class="form-group discount-field field-hidden" id="discountField">
+    <% } %>
+
+        <label>Discount Percent (%)</label>
+
+        <input
+            type="number"
+            name="discountPercent"
+            min="1"
+            max="90"
+            value="<%= product.discountPercent || '' %>">
+
+    </div>
+
+</div>
+
+<div class="form-section-label">Media</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Change Main Image</label>
+
+<input
+type="file"
+name="image"
+accept="image/*">
+
+</div>
+
+<div class="form-group">
+
+<label>Add Gallery Images (up to 5)</label>
+
+<input
+type="file"
+name="gallery"
+accept="image/*"
+multiple>
+
+</div>
+
+</div>
+
+<div class="current-image">
+
+<h3>Current Image</h3>
+
+<img
+src="<%= product.image %>"
+class="preview-image">
+
+</div>
+
+<% if(product.images && product.images.length > 0){ %>
+
+<div class="gallery-manage-box">
+
+    <h3 class="gallery-manage-title">Current Gallery Images</h3>
+
+    <p class="gallery-manage-hint">Check any image you want to remove, then click "Update Product" to save.</p>
+
+    <div class="gallery-manage-grid">
+
+        <% product.images.forEach(function(img){ %>
+
+            <label class="gallery-manage-item">
+                <img src="<%= img %>">
+                <span class="gallery-remove-check">
+                    <input type="checkbox" name="removeGallery" value="<%= img %>">
+                    Remove
+                </span>
+            </label>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+<% } %>
+
+<div class="form-section-label">Description</div>
+
+<div class="form-group">
+
+<textarea
+name="description"
+rows="5"><%= product.description %></textarea>
+
+</div>
+
+<button
+type="submit"
+class="save-product-btn">
+
+<i class="fa-solid fa-floppy-disk"></i>
+Update Product
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<script>
+
+const onSaleCheckbox = document.getElementById("onSaleCheckbox");
+const discountField = document.getElementById("discountField");
+
+onSaleCheckbox.addEventListener("change", function () {
+
+    discountField.classList.toggle("field-hidden", !this.checked);
+
+    discountField.querySelector("input").required = this.checked;
+
+});
+
+</script>
+
+<%- include("../partials/footer") %>
+
+</body>
+
+</html>

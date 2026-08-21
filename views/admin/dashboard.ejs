@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | LuxeBags</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<%- include("../partials/navbar") %>
+
+<section class="admin-dashboard">
+
+    <div class="container">
+
+        <div class="admin-header">
+
+            <div class="admin-header-text">
+
+                <h1>
+                    <i class="fa-solid fa-user-shield"></i>
+                    Admin Dashboard
+                </h1>
+
+                <p>Welcome to LuxeBags Administration Panel</p>
+
+            </div>
+
+            <div class="admin-header-date">
+                <i class="fas fa-calendar"></i>
+                <%= new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %>
+            </div>
+
+        </div>
+
+        <!-- ===========================
+             Stats Row
+        =========================== -->
+
+        <div class="dashboard-section-title">Overview</div>
+
+        <div class="stats-row">
+
+            <div class="stat-card icon-dark">
+
+                <div class="stat-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+
+                <div>
+                    <h2><%= totalProducts %></h2>
+                    <p>Total Products</p>
+                </div>
+
+            </div>
+
+            <div class="stat-card icon-blue">
+
+                <div class="stat-icon"><i class="fa-solid fa-receipt"></i></div>
+
+                <div>
+                    <h2><%= totalOrders %></h2>
+                    <p>Total Orders</p>
+                </div>
+
+            </div>
+
+            <div class="stat-card icon-red">
+
+                <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+
+                <div>
+                    <h2><%= pendingOrders %></h2>
+                    <p>Pending Orders</p>
+                </div>
+
+            </div>
+
+            <div class="stat-card icon-green">
+
+                <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+
+                <div>
+                    <h2>Rs <%= totalRevenue.toLocaleString() %></h2>
+                    <p>Total Revenue</p>
+                </div>
+
+            </div>
+
+            <div class="stat-card icon-gold">
+
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+
+                <div>
+                    <h2><%= totalCustomers %></h2>
+                    <p>Total Customers</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===========================
+             Low Stock Alert
+        =========================== -->
+
+        <% if(lowStockProducts.length > 0 || outOfStockCount > 0){ %>
+
+        <div class="stock-alert-banner">
+
+            <div class="stock-alert-header">
+
+                <i class="fas fa-triangle-exclamation"></i>
+
+                <div>
+                    <h3>Inventory Needs Attention</h3>
+                    <p>
+                        <% if(lowStockProducts.length > 0){ %>
+                            <%= lowStockProducts.length %> product<%= lowStockProducts.length !== 1 ? 's' : '' %> running low
+                        <% } %>
+                        <% if(lowStockProducts.length > 0 && outOfStockCount > 0){ %> &middot; <% } %>
+                        <% if(outOfStockCount > 0){ %>
+                            <%= outOfStockCount %> out of stock
+                        <% } %>
+                    </p>
+                </div>
+
+            </div>
+
+            <% if(lowStockProducts.length > 0){ %>
+
+                <div class="stock-alert-list">
+
+                    <% lowStockProducts.slice(0, 6).forEach(p => { %>
+
+                        <a href="/admin/edit-product/<%= p._id %>" class="stock-alert-item">
+                            <img src="<%= p.image %>" alt="<%= p.name %>">
+                            <span class="stock-alert-name"><%= p.name %></span>
+                            <span class="stock-alert-qty"><%= p.stock %> left</span>
+                        </a>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+        <% } %>
+
+        <!-- ===========================
+             Sales Chart
+        =========================== -->
+
+        <div class="dashboard-section-title">Sales — Last 7 Days</div>
+
+        <div class="sales-chart-card">
+
+            <canvas id="salesChart" height="90"></canvas>
+
+        </div>
+
+        <!-- ===========================
+             Quick Actions
+        =========================== -->
+
+        <div class="dashboard-section-title">Quick Actions</div>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+
+                <h2>Manage Products</h2>
+
+                <a href="/admin/products" class="dashboard-btn">
+                    Open Panel
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+                <h2>Add Product</h2>
+
+                <a href="/admin/add-product" class="dashboard-btn">
+                    Add New
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-truck"></i>
+                </div>
+
+                <h2>Manage Orders</h2>
+
+                <a href="/admin/orders" class="dashboard-btn">
+                    Open Panel
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h2>Order Statistics</h2>
+
+                <a href="/admin/orders/stats" class="dashboard-btn">
+                    View Stats
+                </a>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <h2>Manage Reviews</h2>
+
+                <a href="/admin/reviews" class="dashboard-btn">
+                    Open Panel
+                </a>
+
+                <% if(pendingReviews > 0){ %>
+                    <p style="margin-top:10px;font-size:13px;color:#e63946;">
+                        <%= pendingReviews %> pending approval
+                    </p>
+                <% } %>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+
+                <h2>Manage Coupons</h2>
+
+                <a href="/admin/coupons" class="dashboard-btn">
+                    Open Panel
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include("../partials/footer") %>
+
+<script src="/js/navbar.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+<script>
+
+    const ctx = document.getElementById("salesChart");
+
+    new Chart(ctx, {
+
+        type: "line",
+
+        data: {
+
+            labels: <%- JSON.stringify(chartLabels) %>,
+
+            datasets: [
+
+                {
+                    label: "Revenue (Rs)",
+                    data: <%- JSON.stringify(chartRevenue) %>,
+                    borderColor: "#b76e79",
+                    backgroundColor: "rgba(183,110,121,.12)",
+                    tension: 0.35,
+                    fill: true,
+                    yAxisID: "y"
+                },
+
+                {
+                    label: "Orders",
+                    data: <%- JSON.stringify(chartOrders) %>,
+                    borderColor: "#d4af37",
+                    backgroundColor: "rgba(212,175,55,.1)",
+                    tension: 0.35,
+                    fill: false,
+                    yAxisID: "y1"
+                }
+
+            ]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            interaction: { mode: "index", intersect: false },
+
+            scales: {
+
+                y: {
+                    position: "left",
+                    title: { display: true, text: "Revenue (Rs)" }
+                },
+
+                y1: {
+                    position: "right",
+                    title: { display: true, text: "Orders" },
+                    grid: { drawOnChartArea: false }
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>
