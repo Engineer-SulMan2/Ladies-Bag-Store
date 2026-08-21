@@ -152,6 +152,10 @@ body{
     box-shadow:0 10px 20px rgba(183,110,121,.3);
 }
 
+.icon-label{
+    display:none;
+}
+
 .cart-count{
 
     position:absolute;
@@ -180,6 +184,79 @@ body{
     justify-content:center;
 
     align-items:center;
+}
+
+/* ===========================
+   Mobile Menu Toggle (hidden on desktop)
+=========================== */
+
+/* Desktop: behaves exactly like the old (navbar, icons) pair —
+   this wrapper only becomes a fixed/collapsible drawer on mobile. */
+
+.mobile-drawer{
+    display:flex;
+    flex:1;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.mobile-actions{
+    display:none;
+    align-items:center;
+    gap:12px;
+}
+
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    border:none;
+    background:#fdf1f2;
+    cursor:pointer;
+    padding:0;
+    transition:.3s;
+}
+
+.menu-toggle span{
+    display:block;
+    width:20px;
+    height:2px;
+    border-radius:2px;
+    background:#8e5862;
+    transition:.3s;
+}
+
+.menu-toggle.active span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2){
+    opacity:0;
+}
+
+.menu-toggle.active span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+}
+
+.mobile-backdrop{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(20,15,15,.45);
+    z-index:997;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
+
+.mobile-backdrop.active{
+    opacity:1;
+    visibility:visible;
 }
 
 /* ===========================
@@ -449,52 +526,134 @@ width:min(680px,92vw);
 
 .header .container{
 
-flex-wrap:wrap;
+height:72px;
 
-height:auto;
-
-padding:20px 0;
+padding:0;
 
 }
 
+/* Show the hamburger + mobile cart, hide the desktop icon row */
+
+.mobile-actions{
+    display:flex;
+}
+
+.menu-toggle{
+    display:flex;
+}
+
+.mobile-backdrop{
+    display:block;
+}
+
+/* Collapsed drawer: nav links + search + wishlist/profile live here */
+
+.mobile-drawer{
+
+    position:fixed;
+    top:72px;
+    left:0;
+    right:0;
+    flex-direction:column;
+    align-items:stretch;
+    max-height:0;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+    z-index:998;
+    transition:max-height .35s ease;
+
+}
+
+.mobile-drawer.active{
+    max-height:calc(100vh - 72px);
+    overflow-y:auto;
+}
+
 .navbar{
-
-width:100%;
-
-margin-top:20px;
-
+    width:100%;
 }
 
 .nav-links{
 
 flex-direction:column;
 
-align-items:center;
+align-items:stretch;
 
-gap:18px;
+gap:0;
 
+padding:10px 6% 20px;
+
+}
+
+.nav-links li{
+    border-bottom:1px solid #f5eeef;
 }
 
 .nav-links li a{
-    padding:8px 0;
+    padding:16px 4px;
+    display:block;
 }
+
+.mega-menu .mega-box{
+    display:none;
+}
+
+.mega-menu.mobile-open .mega-box{
+    display:block;
+    position:static;
+    opacity:1;
+    visibility:visible;
+    transform:none;
+    box-shadow:none;
+    border-radius:0;
+    width:100%;
+    max-height:none;
+    margin:0 0 10px;
+    border-top:none;
+    border-left:3px solid #b76e79;
+}
+
+/* Search + wishlist/profile shown inside the drawer on mobile */
 
 .icons{
 
-margin-top:20px;
-
-width:100%;
-
-justify-content:center;
-
-flex-wrap:wrap;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    padding:6px 6% 24px;
+    border-top:1px solid #f5eeef;
+    margin-top:6px;
 
 }
 
-.search-form{
-    width:85%;
-    order:-1;
-    margin-bottom:15px;
+.icons > .icon-btn{
+    display:flex;
+    width:100%;
+    height:48px;
+    border-radius:12px;
+    gap:12px;
+    justify-content:flex-start;
+    padding-left:18px;
+}
+
+.icons > .icon-btn.cart-icon{
+    /* Already reachable via the top quick-cart button */
+    display:none;
+}
+
+.icon-label{
+    display:inline;
+    font-size:14.5px;
+    font-weight:600;
+}
+
+.icons > .search-form{
+    display:flex;
+    width:100%;
+    order:0;
+    margin-bottom:4px;
+    margin-top:10px;
 }
 
 .mega-box{

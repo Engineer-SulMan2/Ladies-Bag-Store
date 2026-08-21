@@ -7,7 +7,9 @@
             <a href="/">LUXEBAGS</a>
         </div>
 
-        <!-- Navigation -->
+        <!-- Navigation + Icons (collapses together on mobile) -->
+        <div class="mobile-drawer" id="mobileDrawer">
+
         <nav class="navbar">
 
             <ul class="nav-links">
@@ -16,7 +18,7 @@
 
                 <li class="mega-menu">
 
-                    <a href="/shop">Shop <i class="fas fa-chevron-down nav-caret"></i></a>
+                    <a href="/shop">Shop <i class="fas fa-chevron-down nav-caret" data-mega-toggle></i></a>
 
                     <div class="mega-box">
 
@@ -89,6 +91,7 @@
             <!-- Wishlist -->
             <a href="/wishlist" class="icon-btn">
                 <i class="far fa-heart"></i>
+                <span class="icon-label">Wishlist</span>
             </a>
 
             <!-- Cart -->
@@ -111,10 +114,44 @@
             <!-- Login / Profile -->
             <a href="<%= locals.user ? '/profile' : '/login' %>" class="icon-btn">
                 <i class="far fa-user"></i>
+                <span class="icon-label"><%= locals.user ? 'My Account' : 'Login' %></span>
             </a>
 
         </div>
 
+        </div>
+        <!-- /.mobile-drawer -->
+
+        <!-- Mobile-only quick actions (cart + hamburger) -->
+        <div class="mobile-actions">
+
+            <a href="/cart" class="icon-btn cart-icon">
+
+                <i class="fas fa-shopping-bag"></i>
+
+                <% if(cartCount > 0){ %>
+
+                    <span class="cart-count">
+
+                        <%= cartCount %>
+
+                    </span>
+
+                <% } %>
+
+            </a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
     </div>
+
+    <!-- Mobile menu backdrop -->
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
 </header>
